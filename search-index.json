@@ -1,0 +1,15 @@
+---
+layout: null
+---
+[
+  {% assign first = true %}
+  {% for item in site.pages %}
+    {% if item.name contains '.md' %}
+      {% if item.path contains 'docs/' or item.path contains 'examples/' %}
+        {% unless first %},{% endunless %}
+        {"title": {{ item.title | default: item.name | jsonify }}, "url": {{ item.url | relative_url | jsonify }}, "content": {{ item.content | strip_html | normalize_whitespace | jsonify }}, "section": {% if item.path contains 'examples/' %}"Example"{% else %}"Reference"{% endif %}}
+        {% assign first = false %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+]

@@ -1,0 +1,14 @@
+title: LabPlotLib
+description: Better lab work, from measurement to figure.
+markdown: kramdown
+defaults:
+  - scope:
+      path: "docs"
+      type: "pages"
+    values:
+      layout: default
+  - scope:
+      path: "examples"
+      type: "pages"
+    values:
+      layout: default
