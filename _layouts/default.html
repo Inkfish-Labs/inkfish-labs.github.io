@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}LabPlotLib</title>
+  <link rel="icon" type="image/png" href="{{ '/assets/images/labplotlib-logo-clear.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
   <script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>
 </head>
@@ -13,7 +14,7 @@
   <header class="site-header">
     <div class="header-inner wrap">
       <a class="brand" href="{{ '/' | relative_url }}" aria-label="LabPlotLib home">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <img class="brand-mark" src="{{ '/assets/images/labplotlib-logo-clear.png' | relative_url }}" alt="">
         <span>labplot<span>lib</span><small> / DOCS</small></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
@@ -42,7 +43,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a class="footer-brand" href="{{ '/' | relative_url }}">labplotlib<span>.</span></a>
+      <a class="footer-brand" href="{{ '/' | relative_url }}"><img class="brand-mark" src="{{ '/assets/images/labplotlib-logo-clear.png' | relative_url }}" alt="">labplotlib<span>.</span></a>
       <p>Made for curious minds and better lab work.</p>
       <div><a href="{{ '/docs/' | relative_url }}">Reference</a><a href="{{ '/examples/' | relative_url }}">Examples</a><a href="https://github.com/LabPlotLib">GitHub ↗</a></div>
     </div>
