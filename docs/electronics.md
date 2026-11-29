@@ -5,7 +5,7 @@ title: Electronics
 # Electronics analysis
 
 ```python
-from labplotlib import (
+from octopy import (
     gain_to_db, cutoff_frequency, cutoff_frequencies, rolloff_slope, resonance,
     time_constant, rise_time, phase_from_delay, time_delay, phase_difference,
     phase_from_lissajous,
@@ -64,7 +64,7 @@ fit a [`lorentzian`](fitting.html) instead and use `Q = center / width`.
 
 ```python
 import numpy as np
-from labplotlib import cutoff_frequency, gain_to_db, resonance, rolloff_slope
+from octopy import cutoff_frequency, gain_to_db, resonance, rolloff_slope
 
 f = np.logspace(1, 5, 60)
 gain = 1 / np.sqrt(1 + (f / 1500) ** 2)             # first-order low-pass
@@ -91,7 +91,7 @@ them explicitly for noisy or short records. **Returns:** the time as a
 Raises `ValueError` if the signal never reaches a level.
 
 ```python
-from labplotlib import rise_time, time_constant
+from octopy import rise_time, time_constant
 
 fit = time_constant(t, v, kind="rise", yerr=0.02)
 tau = fit.parameter("tau")
@@ -132,8 +132,8 @@ traces are handled. The sign of the phase cannot be recovered from the figure.
 Raises `ValueError` if the points do not trace an ellipse.
 
 ```python
-from labplotlib import phase_difference, phase_from_delay, phase_from_lissajous
-from labplotlib import Measurement
+from octopy import phase_difference, phase_from_delay, phase_from_lissajous
+from octopy import Measurement
 
 print(phase_difference(t, ch1, ch2, 1000.0))           # degrees, signed
 print(phase_from_lissajous(ch1, ch2))                   # degrees, 0 to 180

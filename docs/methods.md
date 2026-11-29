@@ -5,7 +5,7 @@ title: Methods
 # Numerical methods
 
 `polynomial_fit` and `PolynomialFit` are available from the package root.
-The other functions on this page are imported from `labplotlib.methods`.
+The other functions on this page are imported from `octopy.methods`.
 
 ## `polynomial_fit(x, y, degree=1, yerr=None)`
 
@@ -23,7 +23,7 @@ uses `1 / yerr` as NumPy's fitting weights, minimizing squared residuals divided
 by `yerr**2`. It does not account for x uncertainty or correlated errors.
 
 ```python
-from labplotlib import polynomial_fit
+from octopy import polynomial_fit
 
 fit = polynomial_fit([0, 1, 2], [1, 3, 5], yerr=0.2)
 print(fit.coefficients)        # approximately [2, 1]
@@ -44,7 +44,7 @@ print(fit.reduced_chi_squared)
 ## `chi_squared(y_obs, y_exp, y_err)`
 
 ```python
-from labplotlib.methods import chi_squared
+from octopy.methods import chi_squared
 ```
 
 Compute the sum of `((observed - expected) / error) ** 2`.
@@ -59,7 +59,7 @@ Compute the sum of `((observed - expected) / error) ** 2`.
 this helper does not validate shapes, errors, or finiteness.
 
 ```python
-from labplotlib.methods import chi_squared
+from octopy.methods import chi_squared
 
 statistic = chi_squared([1.0, 2.1], [1.0, 2.0], [0.1, 0.1])
 print(statistic)  # approximately 1
@@ -79,7 +79,7 @@ degrees of freedom.
 validate degrees of freedom.
 
 ```python
-from labplotlib.methods import reduced_chi_squared
+from octopy.methods import reduced_chi_squared
 
 print(reduced_chi_squared([1.0, 2.1], [1.0, 2.0], [0.1, 0.1], dof=1))
 ```
@@ -97,7 +97,7 @@ Calculate `1 - scipy.stats.chi2.cdf(statistic, dof)`.
 degrees of freedom; SciPy's distribution behavior applies.
 
 ```python
-from labplotlib.methods import p_value_chi_squared
+from octopy.methods import p_value_chi_squared
 
 print(p_value_chi_squared([1.0, 2.1], [1.0, 2.0], [0.1, 0.1], dof=1))
 ```
@@ -119,7 +119,7 @@ produce NaN centroids. Supply at least one iteration and `1 <= k <= len(X)`.
 
 ```python
 import numpy as np
-from labplotlib.methods import k_means
+from octopy.methods import k_means
 
 centroids, labels = k_means(np.array([[0.0], [0.1], [5.0], [5.1]]), k=2)
 print(centroids, labels)

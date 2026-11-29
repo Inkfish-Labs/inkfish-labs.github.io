@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from matplotlib.figure import Figure
 
-from labplotlib import (
+from octopy import (
     Measurement,
     apply_theme,
     bode_plot,

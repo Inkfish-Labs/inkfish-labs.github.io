@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from labplotlib import Measurement
+from octopy import Measurement
 
 
 def main() -> None:

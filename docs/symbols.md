@@ -5,7 +5,7 @@ title: Symbols
 # Mathematical symbols
 
 ```python
-from labplotlib import print_symbols, search, symbols
+from octopy import print_symbols, search, symbols
 ```
 
 ## `symbols`
@@ -14,7 +14,7 @@ A read-only mapping from descriptive names to Unicode strings. Some values,
 such as `"degree_celsius"`, contain more than one character.
 
 ```python
-from labplotlib import symbols
+from octopy import symbols
 
 print(symbols["sigma"])   # σ
 print(symbols["squared"]) # ²
@@ -160,7 +160,7 @@ Find symbols whose names contain a substring, without case sensitivity.
 be empty.
 
 ```python
-from labplotlib import search
+from octopy import search
 
 print(dict(search("sigma")))  # {'sigma': 'σ'}
 ```
@@ -177,7 +177,7 @@ points.
 **Returns:** `None`; writes to standard output.
 
 ```python
-from labplotlib import print_symbols, search
+from octopy import print_symbols, search
 
 print_symbols(search("sigma"))
 ```

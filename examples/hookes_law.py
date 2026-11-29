@@ -1,6 +1,6 @@
 """Fit spring-force measurements and inspect the residuals."""
 
-from labplotlib import Measurement, apply_theme, finish_plot, polynomial_fit, scatter_with_residuals
+from octopy import Measurement, apply_theme, finish_plot, polynomial_fit, scatter_with_residuals
 
 
 def main() -> None:

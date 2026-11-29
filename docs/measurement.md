@@ -5,7 +5,7 @@ title: Measurements and uncertainty
 # Measurements and uncertainty
 
 ```python
-from labplotlib import Measurement
+from octopy import Measurement
 ```
 
 `Measurement` stores a numeric value or array and, optionally, its absolute
@@ -30,7 +30,7 @@ Create a scalar or array-valued measurement.
 raise `ValueError`.
 
 ```python
-from labplotlib import Measurement
+from octopy import Measurement
 
 pressure = Measurement(2_000_000, 100_000, unit="Pa", prefix="mega")
 print(pressure)  # 2.000 ± 0.100 MPa
@@ -52,7 +52,7 @@ the value shape. **Returns:** a `Measurement`; its uncertainty is `None` if no
 components were provided.
 
 ```python
-from labplotlib import Measurement
+from octopy import Measurement
 
 length = Measurement.from_pm(2.0, 0.1, relative=0.02, granularity=0.01)
 print(length)
@@ -73,7 +73,7 @@ Construct a measurement from repeated observations.
 selected axis are required; otherwise `ValueError` is raised.
 
 ```python
-from labplotlib import Measurement
+from octopy import Measurement
 
 time = Measurement.from_stdev([1.2, 1.3, 1.4], mean_error=True)
 print(time)
@@ -109,7 +109,7 @@ can double-count it. Shared calibration or systematic uncertainties are
 correlated and are not represented by this formula.
 
 ```python
-from labplotlib import Measurement
+from octopy import Measurement
 
 readings = Measurement([340, 344, 336], [2, 2, 2], unit="m/s")
 print(readings.mean())
@@ -136,7 +136,7 @@ and validation errors are propagated.
 
 ```python
 import pandas as pd
-from labplotlib import Measurement
+from octopy import Measurement
 
 frame = pd.DataFrame({"distance": [1.0, 2.0], "error": [0.1, 0.2]})
 distance = Measurement.from_dataframe(frame, "distance", uncertainty="error")
@@ -150,7 +150,7 @@ print(distance)
 `ValueError` if an uncertainty is present and any value is zero.
 
 ```python
-from labplotlib import Measurement
+from octopy import Measurement
 
 reading = Measurement(10, 0.5)
 print(reading.relative_uncertainty())  # 0.05
@@ -173,7 +173,7 @@ in storage. Dimensional compatibility is checked only when `Unit` objects are
 present; calculations with unspecified units remain allowed.
 
 ```python
-from labplotlib import Measurement
+from octopy import Measurement
 
 pressure = Measurement(2_000_000, 100_000)
 pressure.set_unit("Pa", "mega")
@@ -200,7 +200,7 @@ Invalid options and non-finite results from display scaling raise `ValueError`.
 Value and uncertainty are formatted independently, including for arrays.
 
 ```python
-from labplotlib import Measurement
+from octopy import Measurement
 
 pressure = Measurement(2_000_000, 100_000)
 print(pressure.to_string(format="raw", decimals=1))  # 2000000.0 ± 100000.0
@@ -220,7 +220,7 @@ carried over.
 ## Mathematical functions
 
 ```python
-from labplotlib.measurement import sin, cos, tan, arcsin, arccos, arctan, exp, log, log10, sqrt
+from octopy.measurement import sin, cos, tan, arcsin, arccos, arctan, exp, log, log10, sqrt
 ```
 
 These are not exported from the package root, so they do not shadow `math` or
@@ -231,8 +231,8 @@ non-positive value, `sqrt` of a negative, `arcsin` outside [−1, 1]) raise
 `ValueError`.
 
 ```python
-from labplotlib import Measurement
-from labplotlib.measurement import arctan, exp
+from octopy import Measurement
+from octopy.measurement import arctan, exp
 
 phase = arctan(Measurement(2.0, 0.1))     # 1.107 ± 0.020
 decay = exp(Measurement(-1.0, 0.05))
@@ -247,7 +247,7 @@ if needed. If no input has an uncertainty, the result's uncertainty is `None`.
 Division by a zero-valued measurement raises `ZeroDivisionError`.
 
 ```python
-from labplotlib import Measurement
+from octopy import Measurement
 
 length = Measurement(4, 0.2)
 time = Measurement(2, 0.1)
@@ -259,7 +259,7 @@ print(speed)
 ## `unpack_measurements(data)`
 
 ```python
-from labplotlib.measurement import unpack_measurements
+from octopy.measurement import unpack_measurements
 ```
 
 Extract numerical values and uncertainties for downstream code.
@@ -273,8 +273,8 @@ Extract numerical values and uncertainties for downstream code.
 mixing known and absent uncertainties, raises `ValueError`.
 
 ```python
-from labplotlib import Measurement
-from labplotlib.measurement import unpack_measurements
+from octopy import Measurement
+from octopy.measurement import unpack_measurements
 
 values, errors = unpack_measurements([Measurement(1, 0.1), Measurement(2, 0.2)])
 print(values, errors)

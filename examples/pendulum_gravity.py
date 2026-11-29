@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from labplotlib import Measurement, apply_theme, finish_plot, polynomial_fit, scatter_with_fit
+from octopy import Measurement, apply_theme, finish_plot, polynomial_fit, scatter_with_fit
 
 
 def main() -> None:

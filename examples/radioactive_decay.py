@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from labplotlib import Measurement, apply_theme, errorbar_plot, finish_plot, line_plot
+from octopy import Measurement, apply_theme, errorbar_plot, finish_plot, line_plot
 
 
 def main() -> None:

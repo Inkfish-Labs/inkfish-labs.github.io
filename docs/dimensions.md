@@ -11,7 +11,7 @@ Multiplication adds exponents, division subtracts them, and raising a unit to a
 power multiplies each exponent by that power.
 
 ```python
-from labplotlib import Unit
+from octopy import Unit
 
 metre = Unit("metre", "m", (1, 0, 0, 0, 0, 0, 0))
 second = Unit("second", "s", (0, 1, 0, 0, 0, 0, 0))

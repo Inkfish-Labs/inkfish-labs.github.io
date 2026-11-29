@@ -1,6 +1,6 @@
 """Demonstrate measurement formatting and display-only units."""
 
-from labplotlib import Measurement
+from octopy import Measurement
 
 
 def main() -> None:

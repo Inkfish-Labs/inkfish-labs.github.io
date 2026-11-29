@@ -7,7 +7,7 @@ title: Scientific constants
 Import constants for use in calculations:
 
 ```python
-from labplotlib import Measurement, consts
+from octopy import Measurement, consts
 
 temperature = Measurement(300, 3)
 energy = consts.kb * temperature
@@ -21,5 +21,5 @@ accepted; it simply contributes no dimensions.
 To list the constants, run the source file directly from the project root:
 
 ```powershell
-python .\src\labplotlib\consts.py
+python .\src\octopy\consts.py
 ```

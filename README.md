@@ -1,6 +1,6 @@
-# LabPlotLib documentation website
+# OctoPy documentation website
 
-The documentation website for [LabPlotLib](https://labplotlib.github.io/):
+The documentation website for [OctoPy](https://inkfish-labs.github.io/):
 a Python library for working with measurements, uncertainties, fitting, and
 scientific plots.
 
@@ -9,11 +9,11 @@ The site includes:
 - An API reference covering measurements, plotting, fitting, units, and more.
 - Worked examples with downloadable Python source and sample figures.
 - A searchable index of the reference and examples.
-- An introduction to [LabPlotLib-snippets](https://github.com/LabPlotLib/LabPlotLib-snippets),
+- An introduction to [Inklets](https://github.com/inkfish-labs/inklets),
   the VS Code sidebar for inserting plotting calls and symbols.
 
-The reference describes LabPlotLib 0.8.0, while the examples were tested with
-0.6.0. Check the notes on each page when using a different version.
+The reference describes OctoPy 0.16.0, while the examples were tested with
+0.16.0. Check the notes on each page when using a different version.
 
 ## Repository layout
 
@@ -48,6 +48,6 @@ When adding a page, give it a title in the front matter and link to it from the
 relevant index or home page. Example pages may also include a downloadable
 Python file and a generated figure.
 
-To run the example programs, install LabPlotLib with `pip install labplotlib`.
+To run the example programs, install OctoPy with `pip install inkfish-octopy`.
 Some examples have additional requirements; see the
 [examples index](examples/index.md) for details.

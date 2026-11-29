@@ -5,19 +5,19 @@ title: Styling
 # Styling and finalising figures
 
 ```python
-from labplotlib import apply_theme, style_axis, finish_plot, get_cmap, add_colorbar
+from octopy import apply_theme, style_axis, finish_plot, get_cmap, add_colorbar
 ```
 
 ## `apply_theme()`
 
 Apply the library's Seaborn dark-grid theme globally, including a light gray
-axes background. Importing LabPlotLib and calling its plotting functions do not
+axes background. Importing octopy and calling its plotting functions do not
 apply this theme automatically.
 
 **Parameters:** none. **Returns:** `None`.
 
 ```python
-from labplotlib import apply_theme
+from octopy import apply_theme
 
 apply_theme()  # changes global Matplotlib styling
 ```
@@ -36,7 +36,7 @@ Set a title and/or axis labels on an existing Matplotlib axes.
 
 ```python
 import matplotlib.pyplot as plt
-from labplotlib import style_axis
+from octopy import style_axis
 
 fig, ax = plt.subplots()
 style_axis(ax, title="Experiment", xlabel="Time (s)", ylabel="Distance (m)")
@@ -58,7 +58,7 @@ Apply `tight_layout()`, optionally save and/or show the figure, and return it.
 caller.
 
 ```python
-from labplotlib import finish_plot, line_plot
+from octopy import finish_plot, line_plot
 
 fig = line_plot([0, 1, 2], [1, 3, 5])
 finish_plot(fig)  # layout only; add filename="plot.png" to save
@@ -92,7 +92,7 @@ Attach a colourbar for `mappable` (for example the return value of
 
 ```python
 import matplotlib.pyplot as plt
-from labplotlib import add_colorbar, finish_plot, get_cmap
+from octopy import add_colorbar, finish_plot, get_cmap
 
 fig, ax = plt.subplots()
 points = ax.scatter([0, 1, 2], [1, 3, 5], c=[-1, 0, 1], cmap=get_cmap("Spectral"))

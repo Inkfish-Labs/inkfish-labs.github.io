@@ -5,7 +5,7 @@ title: Model fitting
 # Fitting arbitrary models
 
 ```python
-from labplotlib import fit_model, ModelFit, exponential_decay, exponential_rise, lorentzian, gaussian, power_law, diode
+from octopy import fit_model, ModelFit, exponential_decay, exponential_rise, lorentzian, gaussian, power_law, diode
 ```
 
 ## `fit_model(model, x, y, yerr=None, p0=None, *, bounds=(-inf, inf), maxfev=20000)`
@@ -33,7 +33,7 @@ The fit does not account for uncertainty in x or for correlated errors.
 
 ```python
 import numpy as np
-from labplotlib import exponential_decay, fit_model
+from octopy import exponential_decay, fit_model
 
 t = np.linspace(0, 5e-3, 40)
 v = exponential_decay(t, 5.0, 1e-3, 0.0) + np.random.default_rng(0).normal(0, 0.05, t.size)
@@ -61,7 +61,7 @@ print(fit.summary())
 A reduced χ² near 1 and a moderate p-value mean the model and uncertainties
 agree with the data. Much larger than 1 suggests a poor model or underestimated
 errors; much smaller than 1 suggests overestimated errors. The
-`fit_statistics(fit)` helper (in `labplotlib.fitting`) returns the statistics
+`fit_statistics(fit)` helper (in `octopy.fitting`) returns the statistics
 lines used by `summary()`, for any `ModelFit` or `PolynomialFit`.
 
 ## Built-in models
@@ -79,7 +79,7 @@ Any other function works too. Give a starting guess for it:
 
 ```python
 import numpy as np
-from labplotlib import fit_model
+from octopy import fit_model
 
 def damped_sine(t, amplitude, decay, omega, phase):
     return amplitude * np.exp(-decay * t) * np.sin(omega * t + phase)

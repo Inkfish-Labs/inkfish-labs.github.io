@@ -5,7 +5,7 @@ title: Plotting
 # Plotting
 
 ```python
-from labplotlib import (line_plot, scatter_plot, scatter_with_fit, errorbar_plot,
+from octopy import (line_plot, scatter_plot, scatter_with_fit, errorbar_plot,
                         scatter_with_residuals, scatter_with_bands, bode_plot, annotate_fit)
 ```
 
@@ -68,7 +68,7 @@ uncertainties.
 
 ```python
 import numpy as np
-from labplotlib import apply_theme, finish_plot, line_plot
+from octopy import apply_theme, finish_plot, line_plot
 
 time = np.arange(0, 12, 2)
 temperature = [72, 56, 45, 38, 33, 30]
@@ -113,7 +113,7 @@ Scatter points, optionally coloured by a third variable `c` (same length as
 
 ```python
 import numpy as np
-from labplotlib import apply_theme, finish_plot, scatter_plot
+from octopy import apply_theme, finish_plot, scatter_plot
 
 horizontal = np.linspace(0, 10, 11)
 height = -0.32 * (horizontal - 5) ** 2 + 8
@@ -160,7 +160,7 @@ weighting and statistics.
 
 ```python
 import numpy as np
-from labplotlib import Measurement, apply_theme, finish_plot, scatter_with_fit
+from octopy import Measurement, apply_theme, finish_plot, scatter_with_fit
 
 time = np.arange(9)
 distance = Measurement(
@@ -224,7 +224,7 @@ All calculations assume independent errors, a suitable linear model and
 normally distributed residuals; extrapolation requires additional care.
 
 ```python
-from labplotlib import Measurement, apply_theme, finish_plot, scatter_with_bands
+from octopy import Measurement, apply_theme, finish_plot, scatter_with_bands
 
 x = [0.05, 0.10, 0.15, 0.20, 0.25, 0.30]
 y = Measurement(
@@ -277,7 +277,7 @@ Plot observations with optional x and y error bars. See the
 errors raise `ValueError`.
 
 ```python
-from labplotlib import apply_theme, errorbar_plot, finish_plot
+from octopy import apply_theme, errorbar_plot, finish_plot
 
 current = [1, 2, 3, 4, 5, 6, 7]
 voltage = [0.48, 0.91, 1.36, 1.69, 2.17, 2.55, 2.88]
@@ -320,7 +320,7 @@ uncertainties.
 
 ```python
 import numpy as np
-from labplotlib import Measurement, apply_theme, finish_plot, scatter_with_residuals
+from octopy import Measurement, apply_theme, finish_plot, scatter_with_residuals
 
 time = np.arange(9)
 position = Measurement(
@@ -368,7 +368,7 @@ roll-off slope, or Q factor, see [electronics](electronics.html).
 
 ```python
 import numpy as np
-from labplotlib import Measurement, apply_theme, bode_plot, finish_plot
+from octopy import Measurement, apply_theme, bode_plot, finish_plot
 
 frequency = np.logspace(1, 4, 24)
 gain = Measurement(1 / np.sqrt(1 + (frequency / 650) ** 2), 0.015)

@@ -2,9 +2,9 @@
 title: Reference
 ---
 
-# LabPlotLib reference
+# OctoPy reference
 
-This reference describes the LabPlotLib 0.8.0 API. Each page covers one
+This reference describes the OctoPy 0.16.0 API. Each page covers one
 module, with examples, parameters, and return values.
 
 | Module | What it covers |
@@ -19,7 +19,7 @@ module, with examples, parameters, and return values.
 | [symbols](symbols.html) | Mathematical symbol lookup and printing |
 | [constants](constants.html) | Scientific constants for calculations |
 
-Most frequently used names are available directly from `labplotlib`. Other
+Most frequently used names are available directly from `octopy`. Other
 functions shown with module imports are available from their respective modules.
 See the [measurement example](../examples/measurement_formatting.py) for a
 complete runnable program, and the [speed-of-sound example](../examples/speed_of_sound.py)
@@ -34,5 +34,5 @@ for a DataFrame-based calculation of a mean with uncertainty.
 - A `Measurement` stores a value and an optional **absolute standard
   uncertainty**. Pass a `Unit` for dimensional arithmetic; string units remain
   display-only metadata.
-- Examples assume LabPlotLib is installed. DataFrame examples additionally
+- Examples assume OctoPy is installed. DataFrame examples additionally
   require pandas.

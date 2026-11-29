@@ -10,7 +10,7 @@ speed of sound using `c = 2Lf / n` for an open-open tube. This simplified
 model ignores end corrections. Each reading's uncertainty is propagated from
 the length and frequency.
 
-This example requires pandas as well as LabPlotLib.
+This example requires pandas as well as OctoPy.
 [Download the Python source]({{ '/examples/speed_of_sound.py' | relative_url }}).
 
 {% capture example_source %}{% include_relative speed_of_sound.py %}{% endcapture %}

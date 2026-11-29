@@ -3,7 +3,7 @@ title: Examples
 nav_order: 0
 ---
 
-# LabPlotLib examples
+# OctoPy examples
 
 These complete programs combine measurements, uncertainty, fitting, and
 plotting. The datasets are illustrative; replace them with your own readings.
@@ -19,10 +19,10 @@ Every page includes copyable code and a downloadable Python file.
 
 ## Running the examples
 
-The examples were tested with LabPlotLib 0.6.0. Install it with:
+The examples were tested with Octopy 0.16.0. Install it with:
 
 ```shell
-pip install labplotlib
+pip install inkfish-octopy
 ```
 
 The speed-of-sound example additionally requires `pip install pandas`. Save an
