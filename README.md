@@ -9,11 +9,14 @@ The site includes:
 - An API reference covering measurements, plotting, fitting, units, and more.
 - Worked examples with downloadable Python source and sample figures.
 - A searchable index of the reference and examples.
+- A reference for [Sepia](https://github.com/Inkfish-Labs/Sepia_API), the Python
+  flowchart model and SVG/PNG renderer.
 - An introduction to [Inklets](https://github.com/inkfish-labs/inklets),
   the VS Code sidebar for inserting plotting calls and symbols.
 
-The reference and examples describe OctoPy 0.18.0. Check the notes on each
-page when using a different version.
+The reference and example version is maintained in
+[`_config.yml`](_config.yml). Check the notes on each page when using a
+different version.
 
 ## Repository layout
 

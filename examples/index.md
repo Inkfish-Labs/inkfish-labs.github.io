@@ -19,11 +19,12 @@ Every page includes copyable code and a downloadable Python file.
 | [Filter response](filter_response.html) | Read gain and phase on linked Bode axes | A filter response and measured cutoff estimate |
 | [Resonance fitting](resonance_fit.html) | Fit a nonlinear peak and inspect its residuals | Resonance parameters, fit statistics, and a two-panel figure |
 | [Calibration bands](calibration_bands.html) | Distinguish confidence and prediction intervals | A calibration fit with two uncertainty bands |
+| [Collatz conjecture paths](collatz_conjecture.html) | Turn repeated arithmetic into a geometric tree | Thousands of paths converging on one cycle |
 | [Lorenz attractor](lorenz_attractor.html) | Simulate a differential system and style a 3D trajectory | A styled chaotic-attractor figure |
 
 ## Running the examples
 
-The examples target the current OctoPy 0.17.0 source and include the new
+The examples target the current OctoPy {{ site.octopy_version }} source and include the new
 `Measurement.from_estimate`, `Measurement.from_samples`, and
 `Measurement.from_csv` APIs, which may not be in the latest PyPI release yet.
 Install the published package with:

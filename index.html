@@ -17,12 +17,17 @@ description: Make sense of your measurements with OctoPy.
       <div class="install"><span>GET STARTED</span><code>pip install inkfish-octopy</code></div>
     </div>
     <div class="hero-visual">
-      <div class="visual-label"><span>FIG. 01</span><span>THE LORENZ ATTRACTOR</span><span class="visual-dot"></span></div>
+      <div class="visual-label"><span>FIG. 01</span><span>THE COLLATZ CONJECTURE</span><span class="visual-dot"></span></div>
       <div class="plot-frame">
-        <img src="{{ '/inkfish-chaos.png' | relative_url }}" alt="A colourful three-dimensional trajectory winding around the two lobes of the Lorenz attractor">
+        <img src="{{ '/examples/collatz_conjecture.png' | relative_url }}" alt="Thousands of colourful Collatz paths branching away from the shared 4-2-1 cycle">
       </div>
-      <div class="visual-footer"><span>ORDER / CHAOS / BEAUTY</span><a href="{{ '/examples/lorenz_attractor.html' | relative_url }}">Explore the figure ↗</a></div>
-      <div class="floating-note"><span>A DETERMINISTIC SYSTEM</span><strong>beautifully <i>chaotic.</i></strong><span>σ = 10 &nbsp; · &nbsp; ρ = 28 &nbsp; · &nbsp; β = 8/3</span></div>
+      <div class="visual-footer"><span>SIMPLE RULES / COMPLEX PATTERNS</span><div class="visual-links"><a href="{{ '/examples/collatz_conjecture.html' | relative_url }}">Explore ↗</a><a href="{{ '/examples/collatz_conjecture.py' | relative_url }}">View code ↗</a></div></div>
+      <div class="visual-secondary">
+        <div class="secondary-label"><span>FIG. 02 / THE LORENZ ATTRACTOR</span><span class="visual-dot"></span></div>
+        <img src="{{ '/inkfish-chaos.png' | relative_url }}" alt="A colourful three-dimensional trajectory winding around the two lobes of the Lorenz attractor">
+        <div class="secondary-footer"><span>ORDER / CHAOS / BEAUTY</span><a href="{{ '/examples/lorenz_attractor.html' | relative_url }}">Explore ↗</a><a href="{{ '/examples/lorenz_attractor.py' | relative_url }}">Code ↗</a></div>
+      </div>
+      <div class="floating-note"><span>2,500 STARTING POINTS</span><strong>one shared <i>journey.</i></strong><span>EVEN / 2 &nbsp; · &nbsp; ODD × 3 + 1</span></div>
     </div>
   </div>
   <div class="wrap hero-bottom"><span>BUILT FOR THE LAB BENCH & BEYOND</span><span>MEASURE &nbsp; / &nbsp; ANALYSE &nbsp; / &nbsp; VISUALISE</span></div>
@@ -70,17 +75,17 @@ print(doubled.to_string(unit="Pa", prefix="mega"))
   <div class="wrap">
     <div class="section-heading"><div><p class="section-kicker"><span>03</span> &nbsp; IN PRACTICE</p><h2>See it <em>in action.</em></h2><p>Real workflows are the best place to begin. Pick one and make it your own.</p></div><a class="text-link" href="{{ '/examples/' | relative_url }}">All examples <span>↗</span></a></div>
     <div class="examples-grid">
-      <a class="example-card" href="{{ '/examples/resonance_fit.html' | relative_url }}"><div class="example-image"><img src="{{ '/examples/resonance_fit.png' | relative_url }}" alt="Resonance peak with a nonlinear fit and residuals" loading="lazy"></div><div class="example-body"><span>WAVES / NONLINEAR FITTING</span><h3>Find a resonance <b>↗</b></h3><p>Fit a peak and inspect the residuals.</p></div></a>
+      <a class="example-card" href="{{ '/examples/collatz_conjecture.html' | relative_url }}"><div class="example-image"><img src="{{ '/examples/collatz_conjecture.png' | relative_url }}" alt="Many Collatz paths converging on the 4-2-1 cycle" loading="lazy"></div><div class="example-body"><span>NUMBER THEORY / PATHS</span><h3>Follow a conjecture <b>↗</b></h3><p>Turn one simple rule into a branching visual.</p></div></a>
       <a class="example-card" href="{{ '/examples/calibration_bands.html' | relative_url }}"><div class="example-image"><img src="{{ '/examples/calibration_bands.png' | relative_url }}" alt="Calibration measurements with confidence and prediction bands" loading="lazy"></div><div class="example-body"><span>MEASUREMENT / UNCERTAINTY</span><h3>Calibration bands <b>↗</b></h3><p>See the uncertainty in a fit and a future reading.</p></div></a>
       <a class="example-card" href="{{ '/examples/filter_response.html' | relative_url }}"><div class="example-image"><img src="{{ '/examples/filter_response.png' | relative_url }}" alt="Low-pass filter gain and phase against frequency" loading="lazy"></div><div class="example-body"><span>ELECTRONICS / FREQUENCY RESPONSE</span><h3>Explore a filter <b>↗</b></h3><p>Plot gain and phase and find the cutoff.</p></div></a>
     </div>
-    <div class="more-examples"><span>LOOKING FOR SOMETHING ELSE?</span><a href="{{ '/examples/measurement_formatting.html' | relative_url }}">Measurement formatting ↗</a><a href="{{ '/examples/speed_of_sound.html' | relative_url }}">Speed of sound ↗</a></div>
+    <div class="more-examples"><span>LOOKING FOR SOMETHING ELSE?</span><a href="{{ '/examples/measurement_formatting.html' | relative_url }}">Measurement formatting ↗</a><a href="{{ '/examples/lorenz_attractor.html' | relative_url }}">Lorenz attractor ↗</a></div>
   </div>
 </section>
 
 <section class="snippet-section">
   <div class="wrap snippet-panel">
-    <div class="snippet-copy"><p class="section-kicker"><span>04</span> &nbsp; YOUR LAB COMPANION</p><h2>A little help,<br><em>right in your editor.</em></h2><p>Meet <strong>Inklets</strong>, a VS Code sidebar for finding and inserting plotting calls and symbols without breaking your flow.</p><a class="button button-light" href="https://github.com/inkfish-labs/inklets">Meet the extension <span>↗</span></a><p class="snippet-footnote">Its bundled catalog is a snapshot and may differ from your installed OctoPy version.</p></div>
+    <div class="snippet-copy"><p class="section-kicker"><span>05</span> &nbsp; YOUR LAB COMPANION</p><h2>A little help,<br><em>right in your editor.</em></h2><p>Meet <strong>Inklets</strong>, a VS Code sidebar for finding and inserting plotting calls and symbols without breaking your flow.</p><a class="button button-light" href="https://github.com/inkfish-labs/inklets">Meet the extension <span>↗</span></a><p class="snippet-footnote">Its bundled catalog is a snapshot and may differ from your installed OctoPy version.</p></div>
     <div class="editor" aria-label="Illustration of the Inklets sidebar"><div class="editor-top"><span></span><span></span><span></span><small>YOUR WORKSPACE</small></div><div class="editor-content"><div class="editor-sidebar"><div>Inkfish labs <span>⌄</span></div><p>⌕ &nbsp; Search functions</p><ul><li>∿ &nbsp; line_plot</li><li class="selected">⌁ &nbsp; scatter_with_fit</li><li>± &nbsp; errorbar_plot</li><li>α &nbsp; symbols</li></ul></div><div class="editor-code"><div>experiment.py</div><pre><span>1</span>  <i>from</i> OctoPy <i>import</i> (
 <span>2</span>      scatter_with_fit)
 <span>3</span>
@@ -89,5 +94,15 @@ print(doubled.to_string(unit="Pa", prefix="mega"))
 <span>6</span>      xlabel=<em>"Time (s)"</em>,
 <span>7</span>      ylabel=<em>"Distance (m)"</em>,
 <span>8</span>  )</pre></div></div></div>
+  </div>
+</section>
+
+<section class="snippet-section">
+  <div class="wrap snippet-panel">
+    <div class="snippet-copy"><p class="section-kicker"><span>04</span> &nbsp; DIAGRAM YOUR PROCESS</p><h2>From Python<br>to a <em>clear flow.</em></h2><p>Meet <strong>Sepia</strong>, a lightweight Python flowchart model that renders your process as editable SVG or transparent PNG.</p><a class="button button-light" href="{{ '/docs/sepia.html' | relative_url }}">Explore Sepia <span>↗</span></a><p class="snippet-footnote">Build branches, loops, labelled connections, and custom gradients with one reusable chart model.</p></div>
+    <div class="sepia-preview" aria-label="A flowchart generated with Sepia">
+      <div class="sepia-preview-top"><span></span><span></span><span></span><small>measurement-workflow.svg</small></div>
+      <img src="{{ 'assets/images/measurement-workflow.svg' | relative_url }}" alt="A flowchart showing readings, a sample check, analysis, and a final report." width="520" height="280" loading="lazy">
+    </div>
   </div>
 </section>

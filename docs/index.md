@@ -5,7 +5,7 @@ nav_index: 1
 
 # OctoPy reference
 
-This reference describes the OctoPy 0.17.0 API. Each page covers one
+This reference describes the OctoPy {{ site.octopy_version }} API. Each page covers one
 module, with examples, parameters, and return values.
 
 <a class="start-here-card" href="introduction.html">
@@ -28,6 +28,7 @@ module, with examples, parameters, and return values.
 | [styling](styling.html) | Theme, axes, figure layout, saving, and showing |
 | [symbols](symbols.html) | Mathematical symbol lookup and printing |
 | [constants](constants.html) | Scientific constants for calculations |
+| [Sepia](sepia.html) | Python flowchart models with SVG and PNG rendering |
 
 Most frequently used names are available directly from `octopy`. Other
 functions shown with module imports are available from their respective modules.
