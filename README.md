@@ -12,7 +12,7 @@ The site includes:
 - An introduction to [Inklets](https://github.com/inkfish-labs/inklets),
   the VS Code sidebar for inserting plotting calls and symbols.
 
-The reference and examples describe OctoPy 0.17.0. Check the notes on each
+The reference and examples describe OctoPy 0.18.0. Check the notes on each
 page when using a different version.
 
 ## Repository layout
