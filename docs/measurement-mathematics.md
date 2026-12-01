@@ -8,7 +8,7 @@ nav_order: 11
 
 This page explains the mathematics behind the
 [`Measurement` reference](measurement.html). It is intended to help interpret
-results, rather than describe the API. In the equations below, $u_x$ is the
+results, rather than describe the API. In the equations below, $\sigma_x$ is the
 absolute **standard uncertainty** of an estimate $x$. Standard uncertainty
 is the standard deviation of a probability distribution representing that
 uncertainty; it is not automatically a confidence interval or instrument
@@ -30,8 +30,8 @@ $$
 the first-order, independent-input result is
 
 $$
-u_y^2 = \sum_{i=1}^{n}
-\left(\frac{\partial f}{\partial x_i}\right)^2 u_{x_i}^2.
+\sigma_y^2 = \sum_{i=1}^{n}
+\left(\frac{\partial f}{\partial x_i}\right)^2 \sigma_{x_i}^2.
 $$
 
 The derivatives may be evaluated symbolically for a known operation or
@@ -50,21 +50,21 @@ distributions, nonlinear confidence limits, clipping, or discontinuities.
 
 Assuming $x$ and $y$ are independent:
 
-| Operation                | Output uncertainty |
-| ---                      | --- |
-| $$z=x+y$$ or $z=x-y$     | $u_z=\sqrt{u_x^2+u_y^2}$ |
-| $z=xy$                   | $u_z=\sqrt{(y u_x)^2+(x u_y)^2}$ |
-| $z=x/y$                  | $u_z=\vert z\vert \sqrt{(u_x/x)^2+(u_y/y)^2}$ |
-| $z=x^a$, with exact $a$  | $u_z=\vert a x^{a-1}\vert u_x$ |
-| $z=f(x)$                 | $u_z=\vert f'(x)\vert u_x$ |
+| Operation                  | Output uncertainty |
+| ---                        | --- |
+| $$z=x+y$$ or $$z=x-y$$     | $$\sigma_z=\sqrt{\sigma_x^2+\sigma_y^2}$$ |
+| $$z=xy$$                   | $$\sigma_z=\sqrt{(y \sigma_x)^2+(x \sigma_y)^2}$$ |
+| $$z=x/y$$                  | $$\sigma_z=\vert z\vert \sqrt{(\sigma_x/x)^2+(\sigma_y/y)^2}$$ |
+| $$z=x^a$$, with exact $a$  | $$\sigma_z=\vert a x^{a-1}\vert \sigma_x$$ |
+| $$z=f(x)$$                 | $$\sigma_z=\vert f^{\prime}(x)\vert \sigma_x$$ |
 
 The product and quotient formulas can also be written in terms of relative
 uncertainties. For nonzero values,
 
 $$
-\left(\frac{u_z}{z}\right)^2 =
-\left(\frac{u_x}{x}\right)^2 +
-\left(\frac{u_y}{y}\right)^2.
+\left(\frac{\sigma_z}{z}\right)^2 =
+\left(\frac{\sigma_x}{x}\right)^2 +
+\left(\frac{\sigma_y}{y}\right)^2.
 $$
 
 For division by zero, a zero base at a singular derivative, or a function
@@ -76,7 +76,7 @@ calculation or the uncertain input.
 The formulas above omit covariance. More generally,
 
 $$
-u_y^2 =
+\sigma_y^2 =
 \mathbf{g}^{\mathsf T}\mathbf{C}\mathbf{g},
 $$
 
@@ -84,8 +84,8 @@ where $\mathbf{g}$ contains the partial derivatives and $\mathbf{C}$ is
 the covariance matrix of the inputs. For two inputs,
 
 $$
-u_{f(x,y)}^2 =
-f_x^2u_x^2 + f_y^2u_y^2 +
+\sigma_{f(x,y)}^2 =
+f_x^2\sigma_x^2 + f_y^2\sigma_y^2 +
 2f_xf_y\,\operatorname{cov}(x,y).
 $$
 
@@ -106,9 +106,9 @@ a covariance matrix or a graph of dependencies.
 quadrature:
 
 $$
-u^2 = u_{\mathrm{abs}}^2 +
+ \sigma^2 = \sigma_{\mathrm{abs}}^2 +
 (r|x|)^2 +
-u_{\mathrm{gran}}^2,
+\sigma_{\mathrm{gran}}^2,
 $$
 
 where $r$ is the fractional relative uncertainty. This assumes that the
@@ -122,7 +122,7 @@ a digital display is rounded to resolution $q$ and every value in one
 rounding interval is equally plausible, a simple quantisation model gives
 
 $$
-u_{\mathrm{round}} = \frac{q}{\sqrt{12}}.
+\sigma_{\mathrm{round}} = \frac{q}{\sqrt{12}}.
 $$
 
 That conversion is an example, not a universal instrument rule. Use the
@@ -137,19 +137,19 @@ $$
 \bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i.
 $$
 
-`from_samples` estimates the sample standard deviation
+`from_samples` estimates the sample standard deviation $\sigma_s$
 
 $$
-s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2}
+\sigma_s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2}
 $$
 
 and, in its default `"standard_error"` mode, reports
 
 $$
-u_{\bar{x}}=\frac{s}{\sqrt n}.
+\sigma_{\bar{x}}=\frac{\sigma_s}{\sqrt n}.
 $$
 
-The standard-deviation mode instead reports $s$, which describes the spread
+The standard-deviation mode instead reports $\sigma_s$, which describes the spread
 of individual observations rather than uncertainty in their mean. At least two
 observations are required because $s$ uses $n-1$ degrees of freedom.
 
@@ -159,30 +159,30 @@ instrument, common calibration effects, or time correlation can invalidate it.
 A fixed systematic effect is not reduced by taking more readings.
 
 When `granularity` is supplied, `from_samples` combines it in quadrature with
-the statistical spread:
+the statistical spread $\sigma_{\mathrm{spread}}$:
 
 $$
-u_{\mathrm{reported}} =
-\sqrt{u_{\mathrm{spread}}^2+u_{\mathrm{gran}}^2}.
+\sigma_{\mathrm{reported}} =
+\sqrt{\sigma_{\mathrm{spread}}^2+\sigma_{\mathrm{gran}}^2}.
 $$
 
 ## Meaning of `Measurement.mean()`
 
 For values already stored as a `Measurement`, `mean()` uses two contributions.
-If the individual absolute uncertainties are $u_i$, their independent
+If the individual absolute uncertainties are $\sigma_i$, their independent
 propagation through the arithmetic mean contributes
 
 $$
-u_{\mathrm{propagated}} =
-\frac{\sqrt{\sum_{i=1}^{n}u_i^2}}{n}.
+\sigma_{\mathrm{propagated}} =
+\frac{\sqrt{\sum_{i=1}^{n}\sigma_i^2}}{n}.
 $$
 
 The result also includes the observed sample scatter:
 
 $$
-u_{\bar{x}} =
-\sqrt{\left(\frac{s}{\sqrt n}\right)^2 +
-u_{\mathrm{propagated}}^2}.
+\sigma_{\bar{x}} =
+\sqrt{\left(\frac{\sigma_s}{\sqrt n}\right)^2 +
+\sigma_{\mathrm{propagated}}^2}.
 $$
 
 This formula treats the scatter estimate and the supplied per-reading

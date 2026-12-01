@@ -82,7 +82,7 @@ of its unit.
 A dimensionless quantity has the zero vector:
 
 $$
-\\mathvec{0}=(0,0,0,0,0,0,0).
+\mathbf{0}=(0,0,0,0,0,0,0).
 $$
 
 Ratios of compatible quantities are therefore dimensionless. Plane angles and
