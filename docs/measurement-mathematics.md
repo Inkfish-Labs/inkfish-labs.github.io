@@ -8,8 +8,8 @@ nav_order: 11
 
 This page explains the mathematics behind the
 [`Measurement`](measurement.html). It is intended to help interpret
-results, rather than describe the API. In the equations below, $\sigma_x$ is the
-absolute **standard uncertainty** of an estimate $x$. Standard uncertainty
+results, rather than describe the API. In the equations below, $$\sigma_x$$ is the
+absolute **standard uncertainty** of an estimate $$x$$. Standard uncertainty
 is the standard deviation of a probability distribution representing that
 uncertainty; it is not automatically a confidence interval or instrument
 accuracy specification.
@@ -48,7 +48,7 @@ distributions, nonlinear confidence limits, clipping, or discontinuities.
 
 ## Arithmetic formulas
 
-Assuming $x$ and $y$ are independent:
+Assuming $$x$$ and $$y$$ are independent:
 
 | Operation                  | Output uncertainty |
 | ---                        | --- |
@@ -80,7 +80,7 @@ $$
 \mathbf{g}^{\mathsf T}\mathbf{C}\mathbf{g},
 $$
 
-where $\mathbf{g}$ contains the partial derivatives and $\mathbf{C}$ is
+where $$\mathbf{g}$$ contains the partial derivatives and $$\mathbf{C}$$ is
 the covariance matrix of the inputs. For two inputs,
 
 $$
@@ -89,12 +89,12 @@ f_x^2\sigma_x^2 + f_y^2\sigma_y^2 +
 2f_xf_y\,\operatorname{cov}(x,y).
 $$
 
-Treating inputs as independent means setting all off-diagonal covariance terms
+Treating inputs as independent means setting all off-diagonal covariance terms 
 to zero. This is not valid merely because the values are entered separately.
 Repeated use of one `Measurement`, a common calibration, a shared reference
 standard, and simultaneous environmental drift can all create correlation.
 
-For example, calculating `x - x` is exactly zero in principle, whereas ordinary
+For example, calculating $$x - x$$ is exactly zero in principle, whereas ordinary
 independent-input propagation would report nonzero uncertainty. Avoid using
 separate arithmetic operations as a substitute for a covariance-aware
 analysis. A `Measurement` stores one value array and one uncertainty array, not
@@ -111,14 +111,14 @@ $$
 \sigma_{\mathrm{gran}}^2,
 $$
 
-where $r$ is the fractional relative uncertainty. This assumes that the
+where $$r$$ is the fractional relative uncertainty. This assumes that the
 components are independent standard uncertainties. It does not combine
 confidence intervals, manufacturer's quoted expanded uncertainties, or
 maximum errors without first converting them to a compatible uncertainty
 model.
 
 The `granularity` argument is already a standard uncertainty. For example, if
-a digital display is rounded to resolution $q$ and every value in one
+a digital display is rounded to resolution $$q$$ and every value in one
 rounding interval is equally plausible, a simple quantisation model gives
 
 $$
@@ -131,13 +131,13 @@ one is available.
 
 ## Summaries of repeated observations
 
-For independent observations $x_1,\ldots,x_n$, the arithmetic mean is
+For independent observations $$x_1,\ldots,x_n$$, the arithmetic mean is
 
 $$
 \bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i.
 $$
 
-`from_samples` estimates the sample standard deviation $\sigma_s$
+`from_samples` estimates the sample standard deviation $$\sigma_s$$
 
 $$
 \sigma_s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2}
@@ -149,9 +149,9 @@ $$
 \sigma_{\bar{x}}=\frac{\sigma_s}{\sqrt n}.
 $$
 
-The standard-deviation mode instead reports $\sigma_s$, which describes the spread
+The standard-deviation mode instead reports $$\sigma_s$$, which describes the spread
 of individual observations rather than uncertainty in their mean. At least two
-observations are required because $s$ uses $n-1$ degrees of freedom.
+observations are required because $$s$$ uses $$n-1$$ degrees of freedom.
 
 The standard-error interpretation assumes independent, representative
 observations drawn under stable conditions. Drift, repeated use of the same
@@ -159,7 +159,10 @@ instrument, common calibration effects, or time correlation can invalidate it.
 A fixed systematic effect is not reduced by taking more readings.
 
 When `granularity` is supplied, `from_samples` combines it in quadrature with
-the statistical spread $\sigma_{\mathrm{spread}}$:
+the statistical spread $$\sigma_{\mathrm{spread}}$$:
+
+When `granularity` is supplied, `from_samples` combines it in quadrature with
+the statistical spread $$\sigma_{\mathrm{spread}}$$:
 
 $$
 \sigma_{\mathrm{reported}} =
@@ -169,7 +172,7 @@ $$
 ## Meaning of `Measurement.mean()`
 
 For values already stored as a `Measurement`, `mean()` uses two contributions.
-If the individual absolute uncertainties are $\sigma_i$, their independent
+If the individual absolute uncertainties are $$\sigma_i$$, their independent
 propagation through the arithmetic mean contributes
 
 $$
@@ -188,7 +191,7 @@ $$
 This formula treats the scatter estimate and the supplied per-reading
 uncertainties as independent. They may instead describe overlapping sources
 of noise. In that case, adding them can double-count the same variation.
-Shared systematic uncertainty is not reduced as $1/\sqrt n$ and is not
+Shared systematic uncertainty is not reduced as $$1/\sqrt n$$ and is not
 represented by this formula.
 
 Use `from_samples` when the observations do not already have separate

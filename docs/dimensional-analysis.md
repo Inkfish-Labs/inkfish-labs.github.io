@@ -26,7 +26,7 @@ $$
 [a] = (1,-2,0,0,0,0,0),
 $$
 
-because $a$ is expressed in $\mathrm{m\,s^{-2}}$.
+because $$a$$ is expressed in $\mathrm{m\,s^{-2}}$.
 
 ## Why vectors work
 
@@ -42,7 +42,7 @@ $$
 [Q^p]=p[Q].
 $$
 
-Consequently, the vector for mass is $(0,0,1,0,0,0,0)$. Combining it with
+Consequently, the vector for mass is $$(0,0,1,0,0,0,0)$$. Combining it with
 the acceleration vector gives force:
 
 $$
@@ -75,7 +75,7 @@ $$
 $$
 
 Equality of vectors is also a test for unit compatibility. Metres and
-centimetres both have vector $(1,0,0,0,0,0,0)$, although their numerical
+centimetres both have vector $$(1,0,0,0,0,0,0)$$, although their numerical
 scale differs. A dimension vector records the kind of quantity, not the size
 of its unit.
 
@@ -86,19 +86,19 @@ $$
 $$
 
 Ratios of compatible quantities are therefore dimensionless. Plane angles and
-the arguments of functions such as $\sin$, $\exp$, and $\log$ are also
+the arguments of functions such as $$\sin$$, $$\exp$$, and $$\log$$ are also
 required to be dimensionless under standard physical notation.
 
 ## Dimension vectors do not complete an equation
 
-The rule $[F]=[ma]$ identifies compatible dimensions, but it cannot prove
-that a numerical coefficient is $1$ rather than $2$, $\pi$, or some
+The rule $$[F]=[ma]$$ identifies compatible dimensions, but it cannot prove
+that a numerical coefficient is $$1$$ rather than $$2$$, $$\pi$$, or some
 measured constant. Dimensional analysis also does not predict the form of an
 arbitrary dimensionless function.
 
-For example, a mechanically possible relation among $n$ quantities can often
+For example, a mechanically possible relation among $$n$$ quantities can often
 be reduced to dimensionless groups. If their dimension vectors form a matrix
-of rank $r$, the Buckingham $\Pi$ theorem produces $n-r$ independent
+of rank $$r$$, the Buckingham $$\Pi$$ theorem produces $$n-r$$ independent
 dimensionless groups. The physical law must then be a relation among those
 groups; experiments or additional theory determine its precise form.
 
