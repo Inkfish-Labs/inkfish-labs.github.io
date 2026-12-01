@@ -37,8 +37,8 @@
     {% if page.home %}
       {{ content }}
     {% else %}
-      {% assign reference_pages = site.pages | sort: "nav_order" %}
-      {% assign example_pages = site.pages | sort: "nav_order" %}
+      {% assign reference_pages = site.pages | where_exp: "nav_page", "nav_page.nav_order != nil" | sort: "nav_order" %}
+      {% assign example_pages = site.pages | where_exp: "nav_page", "nav_page.nav_order != nil" | sort: "nav_order" %}
       <div class="docs-shell wrap">
         <aside class="docs-sidebar" aria-label="Documentation navigation">
           <div class="sidebar-group">

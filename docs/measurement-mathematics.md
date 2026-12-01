@@ -54,9 +54,9 @@ Assuming $x$ and $y$ are independent:
 | ---                      | --- |
 | $$z=x+y$$ or $z=x-y$     | $u_z=\sqrt{u_x^2+u_y^2}$ |
 | $z=xy$                   | $u_z=\sqrt{(y u_x)^2+(x u_y)^2}$ |
-| $z=x/y$                  | $u_z=|z|\sqrt{(u_x/x)^2+(u_y/y)^2}$ |
-| $z=x^a$, with exact $a$  | $u_z=|a x^{a-1}|u_x$ |
-| $z=f(x)$                 | $u_z=|f'(x)|u_x$ |
+| $z=x/y$                  | $u_z=\vert z\vert \sqrt{(u_x/x)^2+(u_y/y)^2}$ |
+| $z=x^a$, with exact $a$  | $u_z=\vert a x^{a-1}\vert u_x$ |
+| $z=f(x)$                 | $u_z=\vert f'(x)\vert u_x$ |
 
 The product and quotient formulas can also be written in terms of relative
 uncertainties. For nonzero values,
