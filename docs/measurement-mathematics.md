@@ -7,7 +7,7 @@ nav_order: 11
 # Measurement mathematics and assumptions
 
 This page explains the mathematics behind the
-[`Measurement` reference](measurement.html). It is intended to help interpret
+[`Measurement`](measurement.html). It is intended to help interpret
 results, rather than describe the API. In the equations below, $\sigma_x$ is the
 absolute **standard uncertainty** of an estimate $x$. Standard uncertainty
 is the standard deviation of a probability distribution representing that

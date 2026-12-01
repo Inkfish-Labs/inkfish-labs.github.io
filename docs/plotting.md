@@ -281,7 +281,7 @@ Plot observations and a fit: a polynomial by default, or any `model`. See the
   `yerr` and `xerr` always apply and override inferred values.
 - **Legend.** The function adds a legend.
 
-See [`polynomial_fit`](methods.html) and [`fit_model`](fitting.html) for the
+See [`polynomial_fit`](methods.html) and [`fit_data`](fitting.html) for the
 weighting and statistics.
 
 **Returns:** the new or existing `Figure`.
