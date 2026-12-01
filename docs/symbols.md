@@ -1,5 +1,6 @@
 ---
 title: Symbols
+nav_order: 9
 ---
 
 # Mathematical symbols
@@ -21,8 +22,9 @@ print(symbols["squared"]) # ²
 print(symbols["planet_earth"])  # ♁
 ```
 
-Planetary symbols are available for Mercury through Neptune. Pluto's
-traditional planetary symbol is also included as `planet_pluto`.
+Greek letters are available in lowercase and uppercase, including
+`greek_final_sigma`. Planetary symbols include the Sun, Mercury through
+Neptune, and Pluto.
 
 ## Symbol list
 
@@ -138,6 +140,56 @@ The complete symbol mapping is listed below. The names are the keys used with
 | `right_triangle` | ⊿ |
 | `dot_operator` | ⋅ |
 | `sigma` | σ |
+| `greek_alpha` | α |
+| `greek_beta` | β |
+| `greek_gamma` | γ |
+| `greek_delta` | δ |
+| `greek_epsilon` | ε |
+| `greek_zeta` | ζ |
+| `greek_eta` | η |
+| `greek_theta` | θ |
+| `greek_iota` | ι |
+| `greek_kappa` | κ |
+| `greek_lambda` | λ |
+| `greek_mu` | μ |
+| `greek_nu` | ν |
+| `greek_xi` | ξ |
+| `greek_omicron` | ο |
+| `greek_pi` | π |
+| `greek_rho` | ρ |
+| `greek_sigma` | σ |
+| `greek_tau` | τ |
+| `greek_upsilon` | υ |
+| `greek_phi` | φ |
+| `greek_chi` | χ |
+| `greek_psi` | ψ |
+| `greek_omega` | ω |
+| `greek_capital_alpha` | Α |
+| `greek_capital_beta` | Β |
+| `greek_capital_gamma` | Γ |
+| `greek_capital_delta` | Δ |
+| `greek_capital_epsilon` | Ε |
+| `greek_capital_zeta` | Ζ |
+| `greek_capital_eta` | Η |
+| `greek_capital_theta` | Θ |
+| `greek_capital_iota` | Ι |
+| `greek_capital_kappa` | Κ |
+| `greek_capital_lambda` | Λ |
+| `greek_capital_mu` | Μ |
+| `greek_capital_nu` | Ν |
+| `greek_capital_xi` | Ξ |
+| `greek_capital_omicron` | Ο |
+| `greek_capital_pi` | Π |
+| `greek_capital_rho` | Ρ |
+| `greek_capital_sigma` | Σ |
+| `greek_capital_tau` | Τ |
+| `greek_capital_upsilon` | Υ |
+| `greek_capital_phi` | Φ |
+| `greek_capital_chi` | Χ |
+| `greek_capital_psi` | Ψ |
+| `greek_capital_omega` | Ω |
+| `greek_final_sigma` | ς |
+| `planet_sun` | ☉ |
 | `planet_mercury` | ☿ |
 | `planet_venus` | ♀ |
 | `planet_earth` | ♁ |

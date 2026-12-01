@@ -1,32 +1,23 @@
-"""Compute sound speed from open-open tube resonances in a DataFrame."""
+"""Compute sound speed from open-open tube resonance data in a CSV file."""
 
-import numpy as np
-import pandas as pd
+from pathlib import Path
 
 from octopy import Measurement
 
 
 def main() -> None:
-    data = pd.DataFrame(
-        {
-            "length_m": [0.85, 0.86, 0.84],
-            "length_error_m": [0.01, 0.01, 0.01],
-            "frequency_hz": [200, 200, 200],
-            "frequency_error_hz": [1, 1, 1],
-            "harmonic": [1, 1, 1],
-        }
+    source = Path(__file__).with_name("speed_of_sound_data.csv")
+    length = Measurement.from_csv(
+        source, "length_m", uncertainty="length_error_m", unit="m"
     )
-    length = Measurement.from_dataframe(data, "length_m", uncertainty="length_error_m")
-    frequency = Measurement.from_dataframe(
-        data, "frequency_hz", uncertainty="frequency_error_hz"
+    frequency = Measurement.from_csv(
+        source, "frequency_hz", uncertainty="frequency_error_hz", unit="Hz"
     )
-    harmonic = Measurement.from_dataframe(data, "harmonic")
+    harmonic = Measurement.from_csv(source, "harmonic", unit="1")
 
     # Open-open tube, neglecting end corrections: f = n * c / (2 * L).
     speeds = 2 * length * frequency / harmonic
-    mean_speed = Measurement(
-        np.mean(speeds.value), np.sqrt(np.sum(speeds.uncertainty**2)) / len(speeds.value)
-    )
+    mean_speed = speeds.mean()
     print("Individual speeds:", speeds.to_string(unit="m/s"))
     print("Mean speed:", mean_speed.to_string(unit="m/s"))
 

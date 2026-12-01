@@ -1,17 +1,27 @@
 ---
 title: Reference
+nav_index: 1
 ---
 
 # OctoPy reference
 
-This reference describes the OctoPy 0.16.0 API. Each page covers one
+This reference describes the OctoPy 0.17.0 API. Each page covers one
 module, with examples, parameters, and return values.
+
+<a class="start-here-card" href="introduction.html">
+  <span>NEW TO OCTOPY?</span>
+  <strong>Follow a pendulum experiment from raw readings to a saved plot.</strong>
+  <b>Start the introduction →</b>
+</a>
 
 | Module | What it covers |
 | --- | --- |
+| [introduction](introduction.html) | One complete experiment: measurements, propagation, fitting, result, plot |
 | [dimensions](dimensions.html) | SI base-dimension vectors and unit algebra |
+| [dimensional analysis](dimensional-analysis.html) | Theory behind the seven-dimensional exponent representation |
 | [measurement](measurement.html) | Values, uncertainties, arithmetic, physics functions, and formatting |
-| [plotting](plotting.html) | Line plots, fits, error bars, residuals, and Bode plots |
+| [measurement mathematics](measurement-mathematics.html) | Propagation formulas, repeated measurements, and uncertainty assumptions |
+| [plotting](plotting.html) | Line, distribution, field, polar, fit, residual, and Bode plots |
 | [fitting](fitting.html) | Arbitrary model fits with χ², p-values, and built-in electronics models |
 | [electronics](electronics.html) | Cutoff, roll-off, resonance, time constants, rise time, and phase |
 | [methods](methods.html) | Polynomial fits, fit statistics, and clustering |
@@ -32,7 +42,8 @@ for a DataFrame-based calculation of a mean with uncertainty.
   default. When neither saving nor showing, they leave figure layout to the
   caller.
 - A `Measurement` stores a value and an optional **absolute standard
-  uncertainty**. Pass a `Unit` for dimensional arithmetic; string units remain
-  display-only metadata.
+  uncertainty**. Recognised unit strings and `Unit` objects support
+  dimensional arithmetic and scale-aware conversion; unknown descriptive
+  strings remain display-only metadata.
 - Examples assume OctoPy is installed. DataFrame examples additionally
   require pandas.

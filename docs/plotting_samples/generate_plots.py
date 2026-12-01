@@ -20,6 +20,10 @@ from octopy import (
 
 
 OUTPUT_DIR = Path(__file__).parent
+PRESET_DATA = {
+    "x": np.array([0, 1, 2, 3, 4, 5]),
+    "y": np.array([0.8, 1.6, 1.9, 2.7, 3.4, 4.2]),
+}
 
 
 def save_example(fig: Figure, filename: str) -> None:
@@ -27,6 +31,20 @@ def save_example(fig: Figure, filename: str) -> None:
 
 
 def main() -> None:
+    for preset in ("notebook", "paper", "presentation"):
+        apply_theme(preset=preset)
+        fig = line_plot(
+            PRESET_DATA["x"],
+            PRESET_DATA["y"],
+            title=f"{preset} preset",
+            xlabel="Time (s)",
+            ylabel="Signal (V)",
+            marker="o",
+            color="C0",
+            figsize=(7.5, 4.6),
+        )
+        save_example(fig, f"theme_{preset}.png")
+
     apply_theme()
 
     time = np.arange(0, 12, 2)

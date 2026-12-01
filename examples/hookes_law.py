@@ -5,7 +5,9 @@ from octopy import Measurement, apply_theme, finish_plot, polynomial_fit, scatte
 
 def main() -> None:
     extension = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06]
-    force = Measurement([0.24, 0.48, 0.73, 0.97, 1.22, 1.44], 0.04)
+    force = Measurement.from_estimate(
+        [0.24, 0.48, 0.73, 0.97, 1.22, 1.44], 0.04, unit="N"
+    )
 
     fit = polynomial_fit(extension, force)
     print(f"Spring constant: {fit.coefficients[0]:.2f} N/m")

@@ -7,6 +7,7 @@
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}OctoPy</title>
   <link rel="icon" type="image/png" href="{{ '/assets/images/inkfish-labs-logo-clear.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" async></script>
   <script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>
 </head>
 <body>
@@ -18,6 +19,7 @@
         <span>OctoPy<small> / DOCS</small></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
+        <a href="{{ '/docs/introduction.html' | relative_url }}">Start here</a>
         <a href="{{ '/docs/' | relative_url }}">Reference</a>
         <a href="{{ '/examples/' | relative_url }}">Examples</a>
         <a href="https://github.com/inkfish-labs/inklets">Inklets <span aria-hidden="true">↗</span></a>
@@ -35,9 +37,37 @@
     {% if page.home %}
       {{ content }}
     {% else %}
-      <div class="reading-wrap wrap">
-        <a class="back-link" href="{{ '/' | relative_url }}">← Back to home</a>
-        <article class="prose">{{ content }}</article>
+      {% assign reference_pages = site.pages | where_exp: "nav_page", "nav_page.url contains '/docs/' and nav_page.nav_order != nil" | sort: "nav_order" %}
+      {% assign example_pages = site.pages | where_exp: "nav_page", "nav_page.url contains '/examples/' and nav_page.nav_order != nil" | sort: "nav_order" %}
+      <div class="docs-shell wrap">
+        <aside class="docs-sidebar" aria-label="Documentation navigation">
+          <div class="sidebar-group">
+            <span class="sidebar-heading">Start</span>
+            <a{% if page.url == '/docs/introduction.html' %} class="active" aria-current="page"{% endif %} href="{{ '/docs/introduction.html' | relative_url }}">Introduction</a>
+            <a{% if page.url == '/examples/index.html' or page.url == '/examples/' %} class="active" aria-current="page"{% endif %} href="{{ '/examples/' | relative_url }}">Worked examples</a>
+          </div>
+          <div class="sidebar-group">
+            <span class="sidebar-heading">Reference</span>
+            <a{% if page.url == '/docs/' or page.url == '/docs/index.html' %} class="active" aria-current="page"{% endif %} href="{{ '/docs/' | relative_url }}">Overview</a>
+            {% for nav_page in reference_pages %}
+              {% if nav_page.url != '/docs/introduction.html' %}
+                <a{% if page.url == nav_page.url %} class="active" aria-current="page"{% endif %} href="{{ nav_page.url | relative_url }}">{{ nav_page.nav_title | default: nav_page.title | escape }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar-group">
+            <span class="sidebar-heading">Examples</span>
+            {% for nav_page in example_pages %}
+              {% if nav_page.url != '/examples/' and nav_page.url != '/examples/index.html' %}
+                <a{% if page.url == nav_page.url %} class="active" aria-current="page"{% endif %} href="{{ nav_page.url | relative_url }}">{{ nav_page.nav_title | default: nav_page.title | escape }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </aside>
+        <div class="reading-wrap">
+          <a class="back-link" href="{{ '/' | relative_url }}">← Back to home</a>
+          <article class="prose">{{ content }}</article>
+        </div>
       </div>
     {% endif %}
   </main>

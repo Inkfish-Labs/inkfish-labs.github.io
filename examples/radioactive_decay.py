@@ -8,7 +8,9 @@ from octopy import Measurement, apply_theme, errorbar_plot, finish_plot, line_pl
 def main() -> None:
     time = np.arange(0, 11)
     counts = np.array([202, 174, 151, 129, 110, 96, 80, 68, 61, 50, 43])
-    observations = Measurement(counts, np.sqrt(counts))
+    observations = Measurement.from_estimate(
+        counts, np.sqrt(counts), unit="counts/minute"
+    )
     model_time = np.linspace(0, 10, 200)
     model_counts = 200 * np.exp(-0.15 * model_time)
 

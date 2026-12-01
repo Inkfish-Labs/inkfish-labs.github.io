@@ -1,5 +1,7 @@
 ---
 title: Model fitting
+nav_title: Fitting
+nav_order: 4
 ---
 
 # Fitting arbitrary models
@@ -8,7 +10,7 @@ title: Model fitting
 from octopy import fit_model, ModelFit, exponential_decay, exponential_rise, lorentzian, gaussian, power_law, diode
 ```
 
-## `fit_model(model, x, y, yerr=None, p0=None, *, bounds=(-inf, inf), maxfev=20000)`
+## `fit_model(model, x, y, yerr=None, p0=None, *, bounds=(-inf, inf), maxfev=20000, print_summary=False)`
 
 Fit `model(x, *parameters)` to data by (weighted) least squares, using
 `scipy.optimize.curve_fit`.
@@ -21,11 +23,12 @@ Fit `model(x, *parameters)` to data by (weighted) least squares, using
 | `p0` | Starting parameters, one per model parameter. The built-in models estimate their own; supply `p0` for custom models, since nonlinear fits can fail from a poor start. |
 | `bounds` | Optional `(lower, upper)` parameter bounds, as in `curve_fit`. |
 | `maxfev` | Maximum function evaluations. |
+| `print_summary` | Print the result summary when `True`; defaults to `False`. |
 
-**Returns:** a [`ModelFit`](#modelfit). Raises `ValueError` for bad data, fewer
-points than parameters (more points than parameters are required), a wrong-length `p0`, or
-parameter uncertainties that cannot be estimated, and `RuntimeError` if the
-fit does not converge.
+**Returns:** a [`ModelFit`](#modelfit). Raises `ValueError` for bad data,
+insufficient points (the number of points must exceed the number of
+parameters), a wrong-length `p0`, or parameter uncertainties that cannot be
+estimated, and `RuntimeError` if the fit does not converge.
 
 Without `yerr`, parameter uncertainties are scaled to the scatter of the
 residuals and `chi_squared`, `reduced_chi_squared` and `p_value` are `None`.
@@ -57,6 +60,7 @@ print(fit.summary())
 | `chi_squared`, `reduced_chi_squared`, `p_value` | χ², χ²/dof, and the probability of a χ² at least this large by chance. `None` without `yerr`. |
 | `r_squared` | Unweighted R², or `None` when all y values are equal. |
 | `summary()` | Multi-line text of the parameters (rounded to their uncertainties) and statistics. |
+| `print_summary()` | Print the same summary. |
 
 A reduced χ² near 1 and a moderate p-value mean the model and uncertainties
 agree with the data. Much larger than 1 suggests a poor model or underestimated

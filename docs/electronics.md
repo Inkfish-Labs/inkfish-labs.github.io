@@ -1,5 +1,6 @@
 ---
 title: Electronics
+nav_order: 6
 ---
 
 # Electronics analysis

@@ -11,18 +11,18 @@ description: Make sense of your measurements with OctoPy.
       <h1>From data points<br>to <em>“aha.”</em></h1>
       <p class="hero-description">OctoPy helps you turn lab measurements into meaningful results and beautiful plots. Less wrestling with code, more understanding your experiment.</p>
       <div class="hero-actions">
-        <a class="button button-primary" href="#explore">Explore the docs <span>↗</span></a>
+        <a class="button button-primary" href="{{ '/docs/introduction.html' | relative_url }}">Start with an experiment <span>↗</span></a>
         <a class="button button-secondary" href="{{ '/examples/' | relative_url }}">See examples <span>→</span></a>
       </div>
       <div class="install"><span>GET STARTED</span><code>pip install inkfish-octopy</code></div>
     </div>
     <div class="hero-visual">
-      <div class="visual-label"><span>FIG. 01</span><span>THE BEAUTY OF A GOOD FIT</span><span class="visual-dot"></span></div>
+      <div class="visual-label"><span>FIG. 01</span><span>THE LORENZ ATTRACTOR</span><span class="visual-dot"></span></div>
       <div class="plot-frame">
-        <img src="{{ '/examples/hookes_law.png' | relative_url }}" alt="Hooke's law measurements with a fitted line and residuals">
+        <img src="{{ '/inkfish-chaos.png' | relative_url }}" alt="A colourful three-dimensional trajectory winding around the two lobes of the Lorenz attractor">
       </div>
-      <div class="visual-footer"><span>REAL DATA. CLEARER STORIES.</span><a href="{{ '/examples/hookes_law.html' | relative_url }}">Explore this example ↗</a></div>
-      <div class="floating-note"><span>THE LITTLE DETAILS MATTER</span><strong>uncertainty <i>included.</i></strong><span>± &nbsp; · &nbsp; χ² &nbsp; · &nbsp; R²</span></div>
+      <div class="visual-footer"><span>ORDER / CHAOS / BEAUTY</span><a href="{{ '/examples/lorenz_attractor.html' | relative_url }}">Explore the figure ↗</a></div>
+      <div class="floating-note"><span>A DETERMINISTIC SYSTEM</span><strong>beautifully <i>chaotic.</i></strong><span>σ = 10 &nbsp; · &nbsp; ρ = 28 &nbsp; · &nbsp; β = 8/3</span></div>
     </div>
   </div>
   <div class="wrap hero-bottom"><span>BUILT FOR THE LAB BENCH & BEYOND</span><span>MEASURE &nbsp; / &nbsp; ANALYSE &nbsp; / &nbsp; VISUALISE</span></div>
@@ -70,9 +70,9 @@ print(doubled.to_string(unit="Pa", prefix="mega"))
   <div class="wrap">
     <div class="section-heading"><div><p class="section-kicker"><span>03</span> &nbsp; IN PRACTICE</p><h2>See it <em>in action.</em></h2><p>Real workflows are the best place to begin. Pick one and make it your own.</p></div><a class="text-link" href="{{ '/examples/' | relative_url }}">All examples <span>↗</span></a></div>
     <div class="examples-grid">
-      <a class="example-card" href="{{ '/examples/hookes_law.html' | relative_url }}"><div class="example-image"><img src="{{ '/examples/hookes_law.png' | relative_url }}" alt="Force against extension with fit and residuals" loading="lazy"></div><div class="example-body"><span>MECHANICS / FITTING</span><h3>Hooke’s law <b>↗</b></h3><p>Fit a spring constant and look closer with residuals.</p></div></a>
-      <a class="example-card" href="{{ '/examples/pendulum_gravity.html' | relative_url }}"><div class="example-image"><img src="{{ '/examples/pendulum_gravity.png' | relative_url }}" alt="Pendulum period squared against length with a fit" loading="lazy"></div><div class="example-body"><span>MECHANICS / UNCERTAINTY</span><h3>Gravity & a pendulum <b>↗</b></h3><p>Turn period measurements into an estimate of g.</p></div></a>
-      <a class="example-card" href="{{ '/examples/radioactive_decay.html' | relative_url }}"><div class="example-image"><img src="{{ '/examples/radioactive_decay.png' | relative_url }}" alt="Radioactive decay counts with error bars and a model curve" loading="lazy"></div><div class="example-body"><span>NUCLEAR PHYSICS / PLOTTING</span><h3>Radioactive decay <b>↗</b></h3><p>Compare count data and error bars with a model curve.</p></div></a>
+      <a class="example-card" href="{{ '/examples/resonance_fit.html' | relative_url }}"><div class="example-image"><img src="{{ '/examples/resonance_fit.png' | relative_url }}" alt="Resonance peak with a nonlinear fit and residuals" loading="lazy"></div><div class="example-body"><span>WAVES / NONLINEAR FITTING</span><h3>Find a resonance <b>↗</b></h3><p>Fit a peak and inspect the residuals.</p></div></a>
+      <a class="example-card" href="{{ '/examples/calibration_bands.html' | relative_url }}"><div class="example-image"><img src="{{ '/examples/calibration_bands.png' | relative_url }}" alt="Calibration measurements with confidence and prediction bands" loading="lazy"></div><div class="example-body"><span>MEASUREMENT / UNCERTAINTY</span><h3>Calibration bands <b>↗</b></h3><p>See the uncertainty in a fit and a future reading.</p></div></a>
+      <a class="example-card" href="{{ '/examples/filter_response.html' | relative_url }}"><div class="example-image"><img src="{{ '/examples/filter_response.png' | relative_url }}" alt="Low-pass filter gain and phase against frequency" loading="lazy"></div><div class="example-body"><span>ELECTRONICS / FREQUENCY RESPONSE</span><h3>Explore a filter <b>↗</b></h3><p>Plot gain and phase and find the cutoff.</p></div></a>
     </div>
     <div class="more-examples"><span>LOOKING FOR SOMETHING ELSE?</span><a href="{{ '/examples/measurement_formatting.html' | relative_url }}">Measurement formatting ↗</a><a href="{{ '/examples/speed_of_sound.html' | relative_url }}">Speed of sound ↗</a></div>
   </div>

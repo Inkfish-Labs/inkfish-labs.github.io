@@ -1,4 +1,4 @@
-"""Estimate gravitational acceleration using a linearized pendulum model."""
+"""Estimate gravitational acceleration using a linearised pendulum model."""
 
 import numpy as np
 
@@ -6,8 +6,12 @@ from octopy import Measurement, apply_theme, finish_plot, polynomial_fit, scatte
 
 
 def main() -> None:
-    length = [0.25, 0.40, 0.55, 0.70, 0.85, 1.00]
-    period = Measurement([1.01, 1.27, 1.48, 1.68, 1.85, 2.01], 0.02)
+    length = Measurement.from_estimate(
+        [0.25, 0.40, 0.55, 0.70, 0.85, 1.00], unit="m"
+    )
+    period = Measurement.from_estimate(
+        [1.01, 1.27, 1.48, 1.68, 1.85, 2.01], 0.02, unit="s"
+    )
     period_squared = period**2
 
     fit = polynomial_fit(length, period_squared)

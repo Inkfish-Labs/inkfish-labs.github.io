@@ -1,5 +1,7 @@
 ---
 title: Measurements and uncertainty
+nav_title: Measurement
+nav_order: 2
 ---
 
 # Measurements and uncertainty
@@ -15,6 +17,10 @@ independent quantities and propagates uncertainties in quadrature; repeated
 use of the same quantity or correlated errors requires a covariance-aware
 analysis.
 
+For the propagation formulas, statistical derivations, and a fuller discussion
+of these limitations, see
+[Measurement mathematics and assumptions](measurement-mathematics.html).
+
 ## `Measurement(value, uncertainty=None, unit=None, prefix=None)`
 
 Create a scalar or array-valued measurement.
@@ -23,11 +29,11 @@ Create a scalar or array-valued measurement.
 | --- | --- |
 | `value` | Finite number or array-like of finite numbers. |
 | `uncertainty` | Non-negative finite absolute standard uncertainty, broadcastable to the shape of `value`; `None` means unknown. |
-| `unit` | Optional non-empty unit label or `Unit`. Strings such as `"Pa"` are display-only; a `Unit` enables dimensional arithmetic. |
-| `prefix` | Optional SI prefix name or symbol, such as `"mega"` or `"M"`; requires a string unit. Used to scale the display only. |
+| `unit` | Optional unit string or `Unit`. Recognised physical unit strings are parsed and support dimensional arithmetic; unrecognised strings remain display-only labels. |
+| `prefix` | Optional SI prefix name or symbol, such as `"mega"` or `"M"`; requires a unit and scales the display only. |
 
-**Returns:** a `Measurement`. Invalid values, uncertainties, units, or prefixes
-raise `ValueError`.
+**Returns:** a `Measurement`. Non-finite values or uncertainties, negative
+uncertainties, empty unit labels, and invalid prefixes raise `ValueError`.
 
 ```python
 from octopy import Measurement
@@ -36,9 +42,12 @@ pressure = Measurement(2_000_000, 100_000, unit="Pa", prefix="mega")
 print(pressure)  # 2.000 ± 0.100 MPa
 ```
 
-## `Measurement.from_pm(value, uncertainty=None, *, relative=None, granularity=None)`
+## `Measurement.from_estimate(value, uncertainty=None, *, relative=None, granularity=None, unit=None, prefix=None)`
 
-Combine independent uncertainty components in quadrature.
+Create a measurement from an already known value and its uncertainty. The
+absolute, fractional-relative, and granularity uncertainties are combined in
+quadrature. Use the direct constructor for a value with one absolute
+uncertainty; use this factory when you want to combine uncertainty components.
 
 | Parameter | Meaning |
 | --- | --- |
@@ -46,6 +55,7 @@ Combine independent uncertainty components in quadrature.
 | `uncertainty` | Optional absolute standard uncertainty. |
 | `relative` | Optional fractional uncertainty: `0.02` means 2%, not 0.02%. |
 | `granularity` | Optional absolute standard uncertainty due to instrument granularity. Convert a raw resolution to an appropriate standard uncertainty first. |
+| `unit`, `prefix` | Optional unit metadata and display prefix, as for the constructor. |
 
 All uncertainty components must be finite, non-negative, and broadcastable to
 the value shape. **Returns:** a `Measurement`; its uncertainty is `None` if no
@@ -54,30 +64,46 @@ components were provided.
 ```python
 from octopy import Measurement
 
-length = Measurement.from_pm(2.0, 0.1, relative=0.02, granularity=0.01)
+length = Measurement.from_estimate(
+    2.0, uncertainty=0.1, relative=0.02, granularity=0.01, unit="m"
+)
 print(length)
 ```
 
-## `Measurement.from_stdev(samples, *, axis=None, mean_error=False, granularity=None)`
+`from_pm(...)` is a backwards-compatible alias for `from_estimate(...)`.
 
-Construct a measurement from repeated observations.
+## `Measurement.from_samples(samples, *, axis=None, uncertainty="standard_error", granularity=None, unit=None, prefix=None)`
+
+Summarize repeated observations with their arithmetic mean and an uncertainty
+estimated from their sample spread.
 
 | Parameter | Meaning |
 | --- | --- |
 | `samples` | Finite observations, as a scalar sequence or array. |
 | `axis` | Axis over which to calculate the mean and spread; `None` uses all elements. |
-| `mean_error` | If `False` (default), use sample standard deviation (`ddof=1`); if `True`, use the standard error of the mean. |
-| `granularity` | Optional absolute standard uncertainty combined in quadrature after calculating the spread. |
+| `uncertainty` | `"standard_error"` (default) reports the sample standard deviation (`ddof=1`) divided by `sqrt(n)`; `"standard_deviation"` reports the sample spread of individual readings. |
+| `granularity` | Optional absolute standard uncertainty, combined in quadrature with the calculated spread. |
+| `unit`, `prefix` | Optional unit metadata and display prefix, as for the constructor. |
 
 **Returns:** a `Measurement` of the mean. At least two observations along the
-selected axis are required; otherwise `ValueError` is raised.
+selected axis are required. Invalid uncertainty modes raise `ValueError`.
 
 ```python
 from octopy import Measurement
 
-time = Measurement.from_stdev([1.2, 1.3, 1.4], mean_error=True)
+time = Measurement.from_samples([1.2, 1.3, 1.4], unit="s")
+spread = Measurement.from_samples(
+    [1.2, 1.3, 1.4], uncertainty="standard_deviation", unit="s"
+)
 print(time)
+print(spread)
 ```
+
+For compatibility, `from_stdev(samples, *, axis=None, mean_error=False,
+granularity=None, unit=None, prefix=None)` remains available. It maps
+`mean_error=True` to `"standard_error"` and `False` to
+`"standard_deviation"`; new code should use `from_samples` to make the
+reported uncertainty explicit.
 
 ## `mean(*, axis=None)`
 
@@ -115,24 +141,26 @@ readings = Measurement([340, 344, 336], [2, 2, 2], unit="m/s")
 print(readings.mean())
 ```
 
-For a complete example deriving speed from DataFrame columns, see
+For a complete example deriving speed directly from CSV columns, see
 [speed_of_sound.py](../examples/speed_of_sound.py).
 
-## `Measurement.from_dataframe(frame, value, *, uncertainty=None, relative=None, granularity=None)`
+## `Measurement.from_dataframe(frame, value, *, uncertainty=None, relative=None, granularity=None, unit=None, prefix=None)`
 
-Read values and uncertainty components from named DataFrame columns. Pandas
-is optional and must be installed separately.
+Read values and uncertainty components from DataFrame columns. Column selectors
+may be exact header names or zero-based integer positions (negative positions
+count from the end). Pandas is included as an OctoPy dependency.
 
 | Parameter | Meaning |
 | --- | --- |
-| `frame` | A DataFrame-like object supporting column lookup with `frame[name]`. |
-| `value` | Name of the values column. |
-| `uncertainty` | Optional name of an absolute uncertainty column. |
-| `relative` | Optional name of a fractional relative uncertainty column. |
+| `frame` | A pandas DataFrame. |
+| `value` | Header name or integer position of the values column. |
+| `uncertainty` | Optional header name or integer position of an absolute uncertainty column. |
+| `relative` | Optional header name or integer position of a fractional relative uncertainty column. |
 | `granularity` | Optional absolute standard uncertainty value or array; not a column name. |
+| `unit`, `prefix` | Optional unit metadata and display prefix, as for the constructor. |
 
-**Returns:** a `Measurement` as produced by `from_pm`. Normal column lookup
-and validation errors are propagated.
+**Returns:** a `Measurement` as produced by `from_estimate`. Normal column
+lookup and validation errors are propagated.
 
 ```python
 import pandas as pd
@@ -142,6 +170,26 @@ frame = pd.DataFrame({"distance": [1.0, 2.0], "error": [0.1, 0.2]})
 distance = Measurement.from_dataframe(frame, "distance", uncertainty="error")
 print(distance)
 ```
+
+## `Measurement.from_csv(source, value, *, uncertainty=None, relative=None, granularity=None, unit=None, prefix=None, **read_csv_kwargs)`
+
+Read a CSV file and build a measurement from selected columns. Column selectors
+and uncertainty handling are the same as for `from_dataframe`; extra keyword
+arguments are forwarded to `pandas.read_csv`.
+
+```python
+from octopy import Measurement
+
+distance = Measurement.from_csv("experiment.csv", 1, uncertainty=-1, unit="m")
+semicolon_data = Measurement.from_csv(
+    "semicolon.csv", "distance", uncertainty="error", unit="m", sep=";"
+)
+```
+
+`source` may be a path or a file-like object. Pandas `read_csv` options such
+as `sep` are passed through unchanged.
+**Returns:** a `Measurement` as produced by `from_dataframe`; file-reading,
+column lookup, and validation errors are propagated.
 
 ## `relative_uncertainty()`
 
@@ -158,19 +206,21 @@ print(reading.relative_uncertainty())  # 0.05
 
 ## `set_unit(unit, prefix=None)`
 
-Set or clear unit metadata on an existing measurement. A `Unit` participates in
-dimensional arithmetic; a string remains display-only.
+Set or clear unit metadata on an existing measurement. Recognised unit strings
+are parsed and participate in dimensional arithmetic; unknown strings remain
+display-only labels.
 
 | Parameter | Meaning |
 | --- | --- |
-| `unit` | Unprefixed unit string or `Unit`, or `None` to clear the unit. |
-| `prefix` | Optional SI prefix name or case-sensitive symbol; requires a string unit. Omit it to clear a previously set prefix. |
+| `unit` | Unit string or `Unit`, or `None` to clear the unit. Recognised strings are parsed; other non-empty strings are kept as display labels. |
+| `prefix` | Optional SI prefix name or symbol; requires a unit. Omit it to clear a previously set prefix. |
 
-**Returns:** `None`. Raises `ValueError` for an invalid unit or prefix.
-Stored values must be expressed in the base unit: a value of `2_000_000` with
-`unit="Pa", prefix="mega"` displays as `2.000 MPa`. No values are converted
-in storage. Dimensional compatibility is checked only when `Unit` objects are
-present; calculations with unspecified units remain allowed.
+**Returns:** `None`. Raises `ValueError` for an empty unit or invalid prefix.
+Values are stored in the unit they were declared in; setting a prefix never
+changes stored values. For example, `2_000_000` pascals with the display prefix
+`"mega"` prints as `2.000 MPa`. Recognised units are compatible by dimension,
+and addition/subtraction convert the right-hand operand to the left-hand unit.
+Calculations with unspecified units remain allowed.
 
 ```python
 from octopy import Measurement
@@ -191,7 +241,7 @@ Format a measurement without changing its stored values or display metadata.
 | `format` | `"auto"` uses scientific notation for nonzero magnitudes below `0.001` or at least `1000`; `"raw"` uses decimal notation; `"scientific"` always uses scientific notation. |
 | `decimals` | Number of decimal places, including in the scientific mantissa; defaults to `3`. `None` disables rounding. |
 | `unit` | Optional unit string or `Unit` overriding the stored unit. Supplying it without `prefix` omits any stored prefix. |
-| `prefix` | Optional SI prefix name or symbol for string units. With no `unit` argument, a stored unit is used. If neither argument is supplied, the stored prefix is used. `"auto"` picks the engineering prefix (k, M, m, µ, …) that suits the value, so `Measurement(1200, 100)` with unit `"Ω"` prints `1.200 ± 0.100 kΩ`. `prefix="auto"` is also accepted by `Measurement` and `set_unit`. |
+| `prefix` | Optional SI prefix name or symbol. With no `unit` argument, a stored unit is used. If neither argument is supplied, the stored prefix is used. `"auto"` picks the engineering prefix (k, M, m, µ, …) that suits the scale-aware value, so `Measurement(1200, 100, unit="Ω", prefix="auto")` prints `1.200 ± 0.100 kΩ`. `prefix="auto"` is also accepted by `Measurement` and `set_unit`. |
 | `uncertainty_digits` | Scalar measurements with an uncertainty only. Round the uncertainty to this many significant figures and the value to the same decimal place, overriding `decimals`. `1` gives `0.04`; `2` gives `0.040`. |
 
 **Returns:** a string containing the value, optional `±` uncertainty, and
@@ -208,14 +258,24 @@ print(pressure.to_string(unit="Pa", prefix="mega"))  # 2.000 ± 0.100 MPa
 
 resistance = Measurement(1200, 100)
 print(resistance.to_string(unit="Ω", prefix="auto", uncertainty_digits=1))  # 1.2 ± 0.1 kΩ
+
+distance = Measurement(100, 1, unit="cm")
+print(distance.to_string(unit="m"))  # 1.000 ± 0.010 m
 ```
 
 ## `apply(function, derivative=None, *, step=1e-6)`
 
-Propagate uncertainty through any scalar function to first order,
-`σ_f = |f′(x)|·σ`. The derivative is estimated by central difference unless
-`derivative` is supplied. **Returns:** a new `Measurement`; units are not
-carried over.
+Apply an elementwise function to the values and propagate uncertainty to
+first order, `σ_f = |f′(x)|·σ`. If no derivative is supplied, it is estimated
+by central difference using `h = step * max(abs(value), 1)` for each value.
+
+| Parameter | Meaning |
+| --- | --- |
+| `function` | Elementwise function applied to the values. |
+| `derivative` | Optional elementwise derivative function; otherwise estimated numerically. |
+| `step` | Finite-difference step scale; defaults to `1e-6`. |
+
+**Returns:** a new `Measurement`; units are not carried over.
 
 ## Mathematical functions
 
@@ -226,9 +286,10 @@ from octopy.measurement import sin, cos, tan, arcsin, arccos, arctan, exp, log, 
 These are not exported from the package root, so they do not shadow `math` or
 `numpy` names. Each accepts a number, array or `Measurement`, always returns a
 `Measurement`, and propagates uncertainty to first order. Angles are in
-radians. Arguments outside the function's domain (for example `log` of a
-non-positive value, `sqrt` of a negative, `arcsin` outside [−1, 1]) raise
-`ValueError`.
+radians. Arguments outside the function's domain, or at a point where the
+derivative is not finite for an uncertain input, raise `ValueError`. For
+example, `log` requires a positive value, and uncertain `arcsin` inputs must
+be strictly between −1 and 1.
 
 ```python
 from octopy import Measurement
@@ -242,9 +303,13 @@ decay = exp(Measurement(-1.0, 0.05))
 
 The operators `+`, `-`, `*`, `/`, and `**` return new measurements and
 propagate supplied standard uncertainties. Scalars and broadcastable arrays
-can also be operands. Results do not inherit display units; set one explicitly
-if needed. If no input has an uncertainty, the result's uncertainty is `None`.
-Division by a zero-valued measurement raises `ZeroDivisionError`.
+can also be operands. Addition and subtraction convert compatible units to
+the left operand's unit and reject incompatible specified dimensions.
+Products, quotients, and powers carry their calculated physical `Unit` when
+available, but do not inherit a display prefix. If no input has an
+uncertainty, the result's uncertainty is `None`. Division by a zero-valued
+measurement raises `ZeroDivisionError`. An operand without a unit is allowed;
+it contributes no dimensions.
 
 ```python
 from octopy import Measurement
@@ -268,7 +333,7 @@ Extract numerical values and uncertainties for downstream code.
 | --- | --- |
 | `data` | A `Measurement`, an iterable of scalar measurements, or other data. |
 
-**Returns:** `(values, uncertainties)`. For other data the result is
+**Returns:** `(values, uncertainties)`. For non-measurement data the result is
 `(data, None)`. An iterable mixing measurements and non-measurements, or
 mixing known and absent uncertainties, raises `ValueError`.
 

@@ -1,5 +1,6 @@
 ---
 title: Methods
+nav_order: 7
 ---
 
 # Numerical methods
@@ -7,7 +8,7 @@ title: Methods
 `polynomial_fit` and `PolynomialFit` are available from the package root.
 The other functions on this page are imported from `octopy.methods`.
 
-## `polynomial_fit(x, y, degree=1, yerr=None)`
+## `polynomial_fit(x, y, degree=1, yerr=None, *, print_summary=False)`
 
 Fit a polynomial to y versus x, optionally weighted by y standard
 uncertainties.
@@ -17,6 +18,7 @@ uncertainties.
 | `x`, `y` | Matching, non-empty one-dimensional sequences of finite values. Measurements can supply values and, for y, inferred uncertainty. |
 | `degree` | Positive integer degree. The data must contain at least `degree + 1` points with distinct x values. |
 | `yerr` | Optional positive finite scalar or length-N sequence of independent y standard uncertainties. Overrides uncertainty inferred from `y`. |
+| `print_summary` | Print the resulting fit summary when `True`; defaults to `False`. |
 
 **Returns:** a `PolynomialFit`. Invalid input raises `ValueError`. The fit
 uses `1 / yerr` as NumPy's fitting weights, minimizing squared residuals divided
@@ -28,6 +30,7 @@ from octopy import polynomial_fit
 fit = polynomial_fit([0, 1, 2], [1, 3, 5], yerr=0.2)
 print(fit.coefficients)        # approximately [2, 1]
 print(fit.reduced_chi_squared)
+print(fit.summary())
 ```
 
 ### `PolynomialFit`
@@ -40,7 +43,9 @@ print(fit.reduced_chi_squared)
 | `chi_squared` | Chi-squared statistic, or `None` without y uncertainties. |
 | `reduced_chi_squared` | Chi-squared divided by `N - degree - 1`, or `None` without uncertainties or positive degrees of freedom. |
 | `p_value` | Probability of a chi-squared at least this large by chance, or `None` without uncertainties or positive degrees of freedom. |
-| `dof` | Degrees of freedom, `N - degree - 1`, or `None` if not computed. |
+| `dof` | Degrees of freedom, `N - degree - 1`. |
+| `predict(x)` | Evaluate the fitted polynomial at `x`. |
+| `summary()` / `print_summary()` | Return or print the coefficients and available fit statistics. |
 ## `chi_squared(y_obs, y_exp, y_err)`
 
 ```python
