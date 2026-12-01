@@ -1,7 +1,7 @@
 ---
 title: Dimensional analysis with seven-dimensional vectors
 nav_title: Dimensional analysis
-nav_order: 11
+nav_order: 12
 ---
 
 # Dimensional analysis with seven-dimensional vectors

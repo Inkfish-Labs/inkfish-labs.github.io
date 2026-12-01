@@ -37,8 +37,8 @@
     {% if page.home %}
       {{ content }}
     {% else %}
-      {% assign reference_pages = site.pages | where_exp: "nav_page", "nav_page.url contains '/docs/' and nav_page.nav_order != nil" | sort: "nav_order" %}
-      {% assign example_pages = site.pages | where_exp: "nav_page", "nav_page.url contains '/examples/' and nav_page.nav_order != nil" | sort: "nav_order" %}
+      {% assign reference_pages = site.pages | sort: "nav_order" %}
+      {% assign example_pages = site.pages | sort: "nav_order" %}
       <div class="docs-shell wrap">
         <aside class="docs-sidebar" aria-label="Documentation navigation">
           <div class="sidebar-group">
@@ -50,7 +50,7 @@
             <span class="sidebar-heading">Reference</span>
             <a{% if page.url == '/docs/' or page.url == '/docs/index.html' %} class="active" aria-current="page"{% endif %} href="{{ '/docs/' | relative_url }}">Overview</a>
             {% for nav_page in reference_pages %}
-              {% if nav_page.url != '/docs/introduction.html' %}
+              {% if nav_page.nav_order != nil and nav_page.url contains '/docs/' and nav_page.url != '/docs/introduction.html' %}
                 <a{% if page.url == nav_page.url %} class="active" aria-current="page"{% endif %} href="{{ nav_page.url | relative_url }}">{{ nav_page.nav_title | default: nav_page.title | escape }}</a>
               {% endif %}
             {% endfor %}
@@ -58,7 +58,7 @@
           <div class="sidebar-group">
             <span class="sidebar-heading">Examples</span>
             {% for nav_page in example_pages %}
-              {% if nav_page.url != '/examples/' and nav_page.url != '/examples/index.html' %}
+              {% if nav_page.nav_order != nil and nav_page.url contains '/examples/' and nav_page.url != '/examples/' and nav_page.url != '/examples/index.html' %}
                 <a{% if page.url == nav_page.url %} class="active" aria-current="page"{% endif %} href="{{ nav_page.url | relative_url }}">{{ nav_page.nav_title | default: nav_page.title | escape }}</a>
               {% endif %}
             {% endfor %}
