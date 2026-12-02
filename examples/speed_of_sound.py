@@ -18,8 +18,8 @@ def main() -> None:
     # Open-open tube, neglecting end corrections: f = n * c / (2 * L).
     speeds = 2 * length * frequency / harmonic
     mean_speed = speeds.mean()
-    print("Individual speeds:", speeds.to_string(unit="m/s"))
-    print("Mean speed:", mean_speed.to_string(unit="m/s"))
+    print("Individual speeds:", speeds.to_string(unit="m/s")) # ([340.000 344.000 336.000] ± [4.346 4.354 4.338]) m s⁻¹
+    print("Mean speed:", mean_speed.to_string(unit="m/s")) # (340.000 ± 3.410) m s⁻¹
 
 
 if __name__ == "__main__":

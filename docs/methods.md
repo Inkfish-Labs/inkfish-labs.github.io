@@ -5,47 +5,47 @@ nav_order: 7
 
 # Numerical methods
 
-`polynomial_fit` and `PolynomialFit` are available from the package root.
-The other functions on this page are imported from `octopy.methods`.
+`polynomial_fit`, `linear_fit` and `PolynomialFit` are available from the
+package root. The statistical and clustering functions below are imported from
+`octopy.methods`.
 
-## `polynomial_fit(x, y, degree=1, yerr=None, *, print_summary=False)`
+## `polynomial_fit(x, y, degree=1, yerr=None, *, xerr=None, print_summary=False)`
 
-Fit a polynomial to y versus x, optionally weighted by y standard
-uncertainties.
+Fit a polynomial to y versus x, optionally weighted by independent y standard
+uncertainties. `linear_fit(x, y, yerr=None, *, xerr=None, print_summary=False)`
+is the degree-one convenience form.
 
 | Parameter | Meaning |
 | --- | --- |
-| `x`, `y` | Matching, non-empty one-dimensional sequences of finite values. Measurements can supply values and, for y, inferred uncertainty. |
+| `x`, `y` | Matching, non-empty one-dimensional sequences of finite values. `Measurement` inputs supply recognised units and may supply inferred x and y uncertainty. |
 | `degree` | Positive integer degree. The data must contain at least `degree + 1` points with distinct x values. |
-| `yerr` | Optional positive finite scalar or length-N sequence of independent y standard uncertainties. Overrides uncertainty inferred from `y`. |
+| `yerr` | Optional positive finite scalar or length-N sequence of independent y standard uncertainties. It overrides uncertainty inferred from `y`. |
+| `xerr` | Optional positive finite scalar or length-N sequence of independent x standard uncertainties. It overrides uncertainty inferred from `x` and enables an errors-in-variables fit. |
 | `print_summary` | Print the resulting fit summary when `True`; defaults to `False`. |
 
-**Returns:** a `PolynomialFit`. Invalid input raises `ValueError`. The fit
-uses `1 / yerr` as NumPy's fitting weights, minimizing squared residuals divided
-by `yerr**2`. It does not account for x uncertainty or correlated errors.
+**Returns:** a [`PolynomialFit`](fitting.html#polynomialfit). The fit uses
+`1 / yerr` as NumPy's fitting weights, minimizing squared residuals divided by
+`yerr**2`. When x uncertainty is present, it instead uses a latent-x
+errors-in-variables formulation. It does not account for correlated errors.
+For an explicit York straight-line fit, use
+[`york_fit`](fitting.html).
 
 ```python
 from octopy import polynomial_fit
 
 fit = polynomial_fit([0, 1, 2], [1, 3, 5], yerr=0.2)
-print(fit.coefficients)        # approximately [2, 1]
+print(fit.coefficients.value)  # approximately [2, 1]
+print(fit.slope)
+print(fit.intercept)
 print(fit.reduced_chi_squared)
-print(fit.summary())
 ```
 
-### `PolynomialFit`
+For `Measurement` data, the returned coefficient container is a `Measurement`;
+`fit.uncertainties` contains its standard uncertainties separately. The
+`slope`, `intercept`, and `parameters` entries carry their corresponding values,
+uncertainties, and derived units. Numeric indexing, for example
+`fit.coefficients[0]`, remains available when only a plain value is needed.
 
-| Attribute | Meaning |
-| --- | --- |
-| `coefficients` | NumPy array ordered from highest power to constant. |
-| `residuals` | NumPy array of observed minus predicted y values, in input order. |
-| `r_squared` | Unweighted R², or `None` when all y values are equal. |
-| `chi_squared` | Chi-squared statistic, or `None` without y uncertainties. |
-| `reduced_chi_squared` | Chi-squared divided by `N - degree - 1`, or `None` without uncertainties or positive degrees of freedom. |
-| `p_value` | Probability of a chi-squared at least this large by chance, or `None` without uncertainties or positive degrees of freedom. |
-| `dof` | Degrees of freedom, `N - degree - 1`. |
-| `predict(x)` | Evaluate the fitted polynomial at `x`. |
-| `summary()` / `print_summary()` | Return or print the coefficients and available fit statistics. |
 ## `chi_squared(y_obs, y_exp, y_err)`
 
 ```python

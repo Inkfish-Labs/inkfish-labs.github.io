@@ -84,7 +84,7 @@ fit statistics. Inspecting the reduced chi-squared helps show whether the
 scatter is consistent with the supplied uncertainties.
 
 ```python
-print(f"Slope: {fit.coefficients[0]:.3f} s²/m")
+print(f"Slope: {fit.slope}")
 print(f"Reduced chi-squared: {fit.reduced_chi_squared:.2f}")
 ```
 
@@ -93,12 +93,12 @@ line to draw through the points.
 
 ## 5. Calculate the result
 
-The slope of \(T^2\) against \(L\) is \(4\pi^2/g\), so rearrange the equation:
+The slope of $$T^2$$ against $$L$$ is $$4\pi^2/g$$, so rearrange the equation:
 
 ```python
 import numpy as np
 
-gravity = 4 * np.pi**2 / fit.coefficients[0]
+gravity = 4 * np.pi**2 / fit.slope
 print(f"Estimated g: {gravity:.2f} m/s²")
 ```
 
@@ -156,7 +156,7 @@ period = Measurement.from_estimate(
 period_squared = period**2
 
 fit = polynomial_fit(length, period_squared)
-gravity = 4 * np.pi**2 / fit.coefficients[0]
+gravity = 4 * np.pi**2 / fit.slope
 
 print(f"Estimated g: {gravity:.2f} m/s²")
 print(f"Reduced chi-squared: {fit.reduced_chi_squared:.2f}")

@@ -8,7 +8,8 @@ nav_order: 4
 For small oscillations, the period satisfies `T² = (4π²/g)L`. Square each
 measured period, including its propagated uncertainty, then fit period squared
 against length. The slope gives an estimate of gravitational acceleration.
-The model assumes a simple pendulum and ignores uncertainty in length.
+The York fit accounts for the independent uncertainty in both length and
+period squared. The physical model still assumes a simple pendulum.
 
 ![Pendulum period squared against length with a fitted line]({{ '/examples/pendulum_gravity.png' | relative_url }})
 

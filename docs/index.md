@@ -23,6 +23,7 @@ module, with examples, parameters, and return values.
 | [measurement mathematics](measurement-mathematics.html) | Propagation formulas, repeated measurements, and uncertainty assumptions |
 | [plotting](plotting.html) | Line, distribution, field, polar, fit, residual, and Bode plots |
 | [fitting](fitting.html) | Arbitrary model fits with χ², p-values, and built-in electronics models |
+| [regression](regression.html) | Choosing linear, polynomial, York, and errors-in-variables regression |
 | [electronics](electronics.html) | Cutoff, roll-off, resonance, time constants, rise time, and phase |
 | [methods](methods.html) | Polynomial fits, fit statistics, and clustering |
 | [styling](styling.html) | Theme, axes, figure layout, saving, and showing |

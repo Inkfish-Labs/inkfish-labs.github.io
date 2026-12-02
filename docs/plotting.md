@@ -83,7 +83,7 @@ their defaults. Options following `*` in a signature are keyword-only.
 | `marker` | Matplotlib marker for the data artist. |
 | `degree` | Positive integer polynomial degree; defaults to `1`. A fit requires at least `degree + 1` distinct x values. |
 | `yerr` in fit functions | Positive finite scalar or one-dimensional sequence of y standard uncertainties, used to weight the fit and draw error bars. When omitted, uncertainty is inferred from `y` if available (see `use_errors`). |
-| `xerr` in fit functions | Non-negative x uncertainties, drawn as error bars only; they do not enter the fit. When omitted, inferred from `x` if available. |
+| `xerr` in fit functions | Positive x standard uncertainties. They are drawn as error bars and enter supported errors-in-variables fits. When omitted, uncertainty is inferred from `x` if available. |
 | `use_errors` | `True` by default: uncertainties carried by `Measurement` inputs are drawn and weight the fit. Set `False` to ignore them (a plain scatter and an unweighted fit). Explicit `yerr`/`xerr` always apply. |
 | `model` | Optional function `model(x, *parameters)` to fit instead of a polynomial; see [fitting](fitting.html). `degree` is then ignored. |
 | `p0` | Optional starting parameters for `model`; the built-in models guess their own. |
@@ -91,7 +91,6 @@ their defaults. Options following `*` in a signature are keyword-only.
 | `print_summary` | Print the fit summary to standard output; defaults to `False`. |
 | `xscale`, `yscale` | Optional axis scale: `"linear"`, `"log"`, `"symlog"` or `"logit"`. On a log x axis the fit curve is sampled geometrically. For residual plots `yscale` applies to the data axes. |
 | `fit_color` | Matplotlib color for the fitted curve; defaults to a paler shade of the data colour. |
-| `label_slope` | When `True`, label the fit with the coefficient of the x term; otherwise use the degree. For nonlinear fits that coefficient is not the slope at every point. |
 
 ## `line_plot`
 
@@ -264,7 +263,7 @@ Returns a Matplotlib `Figure`.
 ```text
 scatter_with_fit(x, y, degree=1, title=None, xlabel=None, ylabel=None,
                  filename=None, save_directory=None, show=False,
-                 label_slope=True, label_intercept=True, figsize=(8, 5), *,
+                 figsize=(8, 5), *,
                  ax=None, yerr=None, xerr=None, use_errors=True, model=None,
                  p0=None, show_stats=False, print_summary=False, label="data", color=None,
                  fit_color=None, marker="o", xscale=None, yscale=None)
@@ -279,7 +278,9 @@ Plot observations and a fit: a polynomial by default, or any `model`. See the
 - **Errors.** Uncertainties on `Measurement` inputs are drawn as error bars and
   weight the fit by default. Pass `use_errors=False` to turn this off. Explicit
   `yerr` and `xerr` always apply and override inferred values.
-- **Legend.** The function adds a legend.
+- **Legend.** The function adds a legend containing the data and fit labels.
+  Coefficients are not written into legend entries. Use `show_stats=True` to
+  display fitted parameters and statistics, or retrieve them from `fit_data`.
 
 See [`polynomial_fit`](methods.html) and [`fit_data`](fitting.html) for the
 weighting and statistics.
@@ -430,7 +431,7 @@ finish_plot(fig, filename="errorbar_plot.png")
 ```text
 scatter_with_residuals(x, y, degree=1, title=None, xlabel=None, ylabel=None,
                        filename=None, save_directory=None, show=False,
-                       label_slope=True, figsize=(8, 7), *, axes=None,
+                       figsize=(8, 7), *, axes=None,
                        yerr=None, xerr=None, use_errors=True, model=None,
                        p0=None, show_stats=False, print_summary=False,
                        label="data", color=None,

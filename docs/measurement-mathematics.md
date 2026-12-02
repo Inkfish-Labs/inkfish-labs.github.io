@@ -161,9 +161,6 @@ A fixed systematic effect is not reduced by taking more readings.
 When `granularity` is supplied, `from_samples` combines it in quadrature with
 the statistical spread $$\sigma_{\mathrm{spread}}$$:
 
-When `granularity` is supplied, `from_samples` combines it in quadrature with
-the statistical spread $$\sigma_{\mathrm{spread}}$$:
-
 $$
 \sigma_{\mathrm{reported}} =
 \sqrt{\sigma_{\mathrm{spread}}^2+\sigma_{\mathrm{gran}}^2}.
@@ -239,8 +236,10 @@ replacement for:
 - confidence intervals for small or non-normal samples;
 - interval, maximum-error, or tolerance analysis;
 - calibration models with shared systematic terms;
-- uncertainties in the independent variable of a regression; or
+- correlated x/y regression errors or covariance between observations; or
 - treatment of discrete, bounded, or strongly asymmetric distributions.
 
-For fitting limitations, including the treatment of x uncertainty and error
-correlation, see the [fitting reference](fitting.html).
+OctoPy's fitting functions can use independent x and y standard uncertainties,
+including York regression for straight lines. For fitting limitations and error
+analysis, including the treatment of correlation, see the
+[fitting reference](fitting.html).

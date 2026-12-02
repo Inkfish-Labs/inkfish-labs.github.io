@@ -16,7 +16,7 @@ second (s), kilogram (kg), ampere (A), kelvin (K), mole (mol), and candela
 `(1, -1, 0, 0, 0, 0, 0)`. Multiplication adds exponents, division subtracts
 them, and raising a unit to a power multiplies each exponent by that power.
 For the underlying representation, compatibility rules, and Buckingham
-\(\Pi\) theorem, see
+$$4\Pi$$ theorem, see
 [Dimensional analysis with seven-dimensional vectors](dimensional-analysis.html).
 
 ## Creating and combining units

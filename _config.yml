@@ -1,6 +1,6 @@
 title: OctoPy
 description: Better lab work, from measurement to figure.
-octopy_version: "0.18.0"
+octopy_version: "0.18.6"
 sepia_version: "0.3.0"
 inklets_version: "0.3.2"
 markdown: kramdown

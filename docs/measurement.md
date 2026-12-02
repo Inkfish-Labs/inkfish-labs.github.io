@@ -21,6 +21,46 @@ For the propagation formulas, statistical derivations, and a fuller discussion
 of these limitations, see
 [Measurement mathematics and assumptions](measurement-mathematics.html).
 
+## Choosing an initialiser and describing error
+
+Every uncertainty passed to `Measurement` is an **absolute standard
+uncertainty** (one standard deviation) unless a parameter explicitly converts
+another form. It is
+not a confidence interval, tolerance, or arbitrary "error bar size". The
+different kinds of input answer different questions:
+
+| Input | Meaning in OctoPy | Typical use |
+| --- | --- | --- |
+| `uncertainty` | Absolute standard uncertainty, in the same units as `value`. | A value-and-error estimate already calculated by you or supplied by an instrument. |
+| `relative` | Fractional standard uncertainty; `0.02` means 2% and becomes `0.02 * abs(value)`. | Calibration or manufacturer specifications stated as a percentage. |
+| `granularity` | An additional absolute standard uncertainty caused by finite reading resolution. It is already a standard uncertainty, not the display resolution itself. | A ruler, voltmeter, timer, or other instrument with a quantised reading. |
+| `standard_error` (from `from_samples`) | Sample standard deviation divided by √n: uncertainty in the estimated mean. | Reporting the mean of independent repeated readings. |
+| `standard_deviation` (from `from_samples`) | Sample standard deviation: spread of the individual readings. | Summarising individual-reading variation rather than uncertainty in their mean. |
+| `None` | No uncertainty supplied or estimated. | Values whose uncertainty is unknown or unavailable. This does **not** mean exact. |
+| `0` | Uncertainty explicitly declared to be zero. | A value treated as exact under the model. Use sparingly for measured data. |
+
+Independent uncertainty components are combined in quadrature. For a
+repeated sample, granularity is combined with either the standard error or
+standard deviation selected by `uncertainty`.
+
+Granularity needs an uncertainty model. If a digital reading is uniformly
+distributed across a rounding interval of width $$q$$, for example, its
+standard uncertainty is $$\frac{q}{\sqrt{12}}$$. Pass that converted value, not
+`granularity=q`, unless your instrument's model defines $$q$$ itself as a
+standard uncertainty. Manufacturer accuracy, expanded uncertainty, tolerance,
+and maximum-error specifications may need conversion before use; do not mix
+them blindly with standard uncertainties.
+
+Choose the initialiser that starts closest to what you actually know:
+
+| Situation | Prefer |
+| --- | --- |
+| You already know the final absolute uncertainty. | `Measurement(value, uncertainty)` |
+| You have absolute, percentage, and/or granularity contributions to combine. | `Measurement.from_estimate(...)` |
+| You have repeated raw readings and want their mean and standard error. | `Measurement.from_samples(...)` |
+| Your values and uncertainty columns are in a DataFrame or CSV. | `Measurement.from_dataframe(...)` or `Measurement.from_csv(...)` |
+| You are unpacking numeric data from code that does not yet know its uncertainty. | Construct with `uncertainty=None`, then keep that missing state explicit. |
+
 ## `Measurement(value, uncertainty=None, unit=None, prefix=None)`
 
 Create a scalar or array-valued measurement.
@@ -74,7 +114,7 @@ print(length)
 
 ## `Measurement.from_samples(samples, *, axis=None, uncertainty="standard_error", granularity=None, unit=None, prefix=None)`
 
-Summarize repeated observations with their arithmetic mean and an uncertainty
+Summarise repeated observations with their arithmetic mean and an uncertainty
 estimated from their sample spread.
 
 | Parameter | Meaning |
@@ -104,45 +144,6 @@ granularity=None, unit=None, prefix=None)` remains available. It maps
 `mean_error=True` to `"standard_error"` and `False` to
 `"standard_deviation"`; new code should use `from_samples` to make the
 reported uncertainty explicit.
-
-## `mean(*, axis=None)`
-
-Calculate the arithmetic mean of the values and return a `Measurement` whose
-standard uncertainty combines the standard error of the mean and, when
-available, the propagated uncertainties of the individual values:
-
-```
-mean = sum(xᵢ) / N
-combined uncertainty = sqrt((s / sqrt(N))² + (sqrt(sum(uᵢ²)) / N)²)
-```
-
-Here `s` is the sample standard deviation (`ddof=1`) and `uᵢ` are the individual
-absolute standard uncertainties.
-
-| Parameter | Meaning |
-| --- | --- |
-| `axis` | Axis over which to calculate the mean; `None` uses all elements. At least two values are required along the chosen axis. |
-
-**Returns:** a new `Measurement` with the mean, combined uncertainty, and
-the original display unit and prefix. If the input has no supplied
-uncertainties, the result reports the standard error only; this does not
-establish that the individual measurements were exact.
-
-This calculation assumes independent individual uncertainties and treats the
-standard error and propagated uncertainties as independent contributions.
-Observed scatter may already include the same measurement noise; adding both
-can double-count it. Shared calibration or systematic uncertainties are
-correlated and are not represented by this formula.
-
-```python
-from octopy import Measurement
-
-readings = Measurement([340, 344, 336], [2, 2, 2], unit="m/s")
-print(readings.mean())
-```
-
-For a complete example deriving speed directly from CSV columns, see
-[speed_of_sound.py](../examples/speed_of_sound.py).
 
 ## `Measurement.from_dataframe(frame, value, *, uncertainty=None, relative=None, granularity=None, unit=None, prefix=None)`
 
@@ -190,6 +191,45 @@ semicolon_data = Measurement.from_csv(
 as `sep` are passed through unchanged.
 **Returns:** a `Measurement` as produced by `from_dataframe`; file-reading,
 column lookup, and validation errors are propagated.
+
+## `mean(*, axis=None)`
+
+Calculate the arithmetic mean of the values and return a `Measurement` whose
+standard uncertainty combines the standard error of the mean and, when
+available, the propagated uncertainties of the individual values:
+
+```
+mean = sum(xᵢ) / N
+combined uncertainty = sqrt((s / sqrt(N))² + (sqrt(sum(uᵢ²)) / N)²)
+```
+
+Here `s` is the sample standard deviation (`ddof=1`) and `uᵢ` are the individual
+absolute standard uncertainties.
+
+| Parameter | Meaning |
+| --- | --- |
+| `axis` | Axis over which to calculate the mean; `None` uses all elements. At least two values are required along the chosen axis. |
+
+**Returns:** a new `Measurement` with the mean, combined uncertainty, and
+the original display unit and prefix. If the input has no supplied
+uncertainties, the result reports the standard error only; this does not
+establish that the individual measurements were exact.
+
+This calculation assumes independent individual uncertainties and treats the
+standard error and propagated uncertainties as independent contributions.
+Observed scatter may already include the same measurement noise; adding both
+can double-count it. Shared calibration or systematic uncertainties are
+correlated and are not represented by this formula.
+
+```python
+from octopy import Measurement
+
+readings = Measurement([340, 344, 336], [2, 2, 2], unit="m/s")
+print(readings.mean())
+```
+
+For a complete example deriving speed directly from CSV columns, see
+[speed_of_sound.py](../examples/speed_of_sound.py).
 
 ## `relative_uncertainty()`
 

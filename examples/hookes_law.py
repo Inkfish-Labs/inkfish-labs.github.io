@@ -1,6 +1,6 @@
 """Fit spring-force measurements and inspect the residuals."""
 
-from octopy import Measurement, apply_theme, finish_plot, polynomial_fit, scatter_with_residuals
+from octopy import Measurement, finish_plot, fit_data, scatter_with_residuals
 
 
 def main() -> None:
@@ -9,14 +9,14 @@ def main() -> None:
         [0.24, 0.48, 0.73, 0.97, 1.22, 1.44], 0.04, unit="N"
     )
 
-    fit = polynomial_fit(extension, force)
-    print(f"Spring constant: {fit.coefficients[0]:.2f} N/m")
-    print(f"Intercept: {fit.coefficients[1]:.3f} N")
-    print(f"Reduced chi-squared: {fit.reduced_chi_squared:.2f}")
+    fit = fit_data(extension, force)
+    print(f"Spring constant: {fit.slope}")  # (24.17 ± 0.96) N m⁻¹
+    print(f"Intercept: {fit.intercept}")  # (0.001 ± 0.037) N
+    print(f"Reduced chi-squared: {fit.reduced_chi_squared:.2f}")  # 0.04
 
-    apply_theme()
     fig = scatter_with_residuals(
-        extension, force, title="Hooke's law", xlabel="Extension (m)", ylabel="Force (N)"
+        extension, force, title="Hooke's law", xlabel="Extension (m)",
+        ylabel="Force (N)", show_stats=True
     )
     finish_plot(fig, filename="hookes_law.png", show=True)
 

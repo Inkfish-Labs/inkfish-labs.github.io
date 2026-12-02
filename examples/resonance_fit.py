@@ -16,7 +16,12 @@ def main() -> None:
 
     fit = fit_model(lorentzian, frequency, response, p0=[2.4, 1000, 180, 0.15])
     print(fit.summary())
-    print(f"Quality factor (center / width): {fit.values[1] / fit.values[2]:.2f}")
+    # amplitude = 2.396 ± 0.033
+    # center = (1.0002 ± 0.0012) × 10³
+    # width = 183.3 ± 5.2
+    # ...
+    
+    print(f"Quality factor (center / width): {fit.values[1] / fit.values[2]:.2f}") # 5.46
 
     apply_theme()
     fig = scatter_with_residuals(

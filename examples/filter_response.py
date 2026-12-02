@@ -16,8 +16,8 @@ def main() -> None:
     gain_db = gain_to_db(gain)
     measured_cutoff = cutoff_frequency(frequency, gain_db.value, reference_db=0)
     slope = rolloff_slope(frequency, gain_db.value, 10_000, 100_000)
-    print(f"Cutoff frequency: {measured_cutoff:.0f} Hz")
-    print(f"High-frequency roll-off: {slope}")
+    print(f"Cutoff frequency: {measured_cutoff:.0f} Hz") # 995 Hz
+    print(f"High-frequency roll-off: {slope}") # (-19.967 ± 0.006) dB/decade
 
     apply_theme()
     fig = bode_plot(
